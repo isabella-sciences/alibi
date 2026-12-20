@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phys-bisect"
+version = "0.2.0"
+description = "Find sustained disagreement in robot telemetry and replay competing explanations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND Apache-2.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "phys_bisect/data/LICENSE-2.0.txt", "phys_bisect/data/NOTICE", "phys_bisect/models/*/LICENSE", "phys_bisect/models/NOTICE"]
+dependencies = ["mujoco==4.2.0", "numpy>=1.26", "mcap>=1.2,<2"]
+
+[project.urls]
+Repository = "https://github.com/isabella-sciences/phys-bisect"
+Documentation = "https://github.com/isabella-sciences/phys-bisect/blob/main/docs/method.md"
+Replay = "https://isabella-sciences.github.io/phys-bisect/"
+Issues = "https://github.com/isabella-sciences/phys-bisect/issues"
+
+[project.optional-dependencies]
+lerobot = ["pyarrow>=17", "huggingface-hub>=0.31"]
+ros2 = ["mcap-ros2-support>=0.5"]
+agent = ["mcp>=1.26,<2"]
+video = ["opencv-python-headless>=4.10"]
+dev = ["pytest>=8","ruff>=0.10","playwright>=1.49"]
+
+[project.scripts]
+phys-bisect = "phys_bisect.cli:main"
+phys-bisect-mcp = "phys_bisect.agent:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["phys_bisect"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

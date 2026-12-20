@@ -1,0 +1,28 @@
+<mujoco model="insertion">
+  <option timestep=".002" gravity="0 0 0" integrator="implicitfast" cone="elliptic">
+    <flag warmstart="disable"/>
+  </option>
+  <default>
+    <geom friction=".36 .005 .0001" solref=".005 1" solimp=".95 .99 .001" />
+  </default>
+  <worldbody>
+    <body name="socket">
+      <!-- 20 mm slot in a 160 mm wide block -->
+      <geom type="box" size=".035 .03 .016" pos="-.045 0 -.016"/>
+      <geom type="box" size=".035 .03 .016" pos=".045 0 -.016"/>
+      <geom type="box" size=".08 .03 .003" pos="0 0 -.035"/>
+    </body>
+    <body name="carriage" pos="-.044 0 .054">
+      <joint name="x" type="slide" axis="1 0 0"/>
+      <joint name="z" type="slide" axis="0 0 1"/>
+      <geom name="pin" type="box" pos="0 0 .023" size=".008 .009 .023" mass=".5"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="traverse" joint="x" kp="3000" kv="72"/>
+    <position name="insert" joint="z" kp="3000" kv="72"/>
+  </actuator>
+  <sensor>
+    <actuatorfrc name="drive_z" actuator="insert"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,11 @@
+Franka Emika Panda and Unitree Go2 dynamics and link meshes adapted from MuJoCo Menagerie.
+https://github.com/google-deepmind/mujoco_menagerie/tree/c78175e250ba36b0c131b8886bdce64eb77bb22a
+Zakka, Kevin and Tassa, Yuval and MuJoCo Menagerie Contributors, 2022.
+Panda model under Apache 2.0. See panda/LICENSE.
+Go2 model copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics").
+BSD 3-Clause. See go2/LICENSE.
+Modifications by phys-bisect contributors: separated and simplified visual surfaces,
+added tools, fixtures, incline and sensor sites, changed actuators for the Go2
+stance servo, changed integrator settings and added Panda gravity compensation.
+All experiments are synthetic. No affiliation with or endorsement by the model
+authors or robot manufacturers is implied.
