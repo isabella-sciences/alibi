@@ -2,6 +2,11 @@ name: Publish to PyPI
 
 on:
   workflow_dispatch:
+    inputs:
+      validate_only:
+        description: Build and test without publishing
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -41,6 +46,7 @@ jobs:
 
   publish:
     needs: build
+    if: ${{ !inputs.validate_only }}
     runs-on: ubuntu-latest
     environment:
       name: pypi
