@@ -22,7 +22,7 @@ Install the coding-agent skill:
 npx skills add isabella-sciences/alibi
 ```
 
-The [browser replay](https://isabella-sciences.github.io/alibi/) needs no installation. Download [index.html](https://github.com/isabella-sciences/alibi/releases/latest/download/index.html) to use it offline. The command above installs from GitHub. Python 3.11 or newer is required. The distribution is named `alibi-robotics`, since an unrelated Python project already uses `alibi` on PyPI. This release is not published to PyPI.
+The [browser replay](https://isabella-sciences.github.io/alibi/) needs no installation. Download [index.html](https://github.com/isabella-sciences/alibi/releases/latest/download/index.html) to use it offline. The `uvx` command installs from GitHub. Python 3.11 or newer is required. The distribution is named `alibi-robotics`, since an unrelated Python project already uses `alibi` on PyPI. This release is not published to PyPI.
 
 ## A failure, rewound
 
