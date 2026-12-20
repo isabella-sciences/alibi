@@ -66,6 +66,7 @@ uv run --extra dev python tools/film.py dog docs/media/go2.png
 uv run --extra dev python tools/compare.py out/two-milliseconds.mp4
 uv run python -c "from shutil import copyfile; copyfile('out/two-milliseconds.jpg','docs/media/threshold.jpg')"
 ffmpeg -y -i out/panda.mp4 -filter_complex "[0:v]trim=0:2.4,setpts=PTS-STARTPTS[a];[0:v]trim=5.2:12,setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0,fps=9,scale=680:382:flags=lanczos,split[v][p];[p]palettegen=max_colors=96:stats_mode=diff[pal];[v][pal]paletteuse=dither=none:diff_mode=rectangle" -loop 0 docs/media/replay.gif
+ffmpeg -y -i out/go2-slip.mp4 -filter_complex "fps=12,scale=720:-1:flags=lanczos,split[v][p];[p]palettegen=max_colors=128:stats_mode=diff[pal];[v][pal]paletteuse=dither=none:diff_mode=rectangle" -loop 0 docs/media/go2-loop.gif
 ```
 
 All four films are silent at 60 fps. The camera and captions are choreographed. The viewer supplies the simulation poses and WebGL 2 rendering. The Panda and Go2 films show accelerated, slowed and held moments from the simulation. The comparison film re-simulates the two delay settings, checks peak load and depth against the gallery and holds each maximum at its own timestamp. The last cut changes the integration step while keeping both command streams fixed.

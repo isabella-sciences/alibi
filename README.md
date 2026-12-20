@@ -41,7 +41,7 @@ The commands remain at 500 Hz. Press **D** in the replay, select **98 ms**, then
 
 ## A slipping quadruped
 
-![A simulated Unitree Go2 on a slope, with alternative trajectories behind it.](docs/media/go2.png)
+[![A simulated Unitree Go2 slips on a slope as alternative trajectories are compared.](docs/media/go2-loop.gif)](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4)
 
 On a 20° slope, the simulated Go2's front-right foot load diverges at **300 ms**. By **608 ms**, its body has moved 10 cm farther downhill than the reference. Alibi compares 64 ground-friction settings.
 
