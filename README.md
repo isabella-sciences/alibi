@@ -1,6 +1,12 @@
 <h1><img src="docs/media/banner.png" alt="Alibi"></h1>
 
-Alibi stands for **Al**ternative **I**nterventions by **Bi**section. It is a trajectory diagnostics and falsification tool for failure analysis, system identification and sim-to-real studies in robotics, physical AI and control engineering. Alibi locates the first sustained disagreement between a recording and a reference using prefix indexing and bisection, then evaluates candidate interventions over fit and held-out windows. It produces a JSON report and a standalone browser replay, with WebGPU or WebGL 2 for robot replays and optional Foxglove markers for MCAP recordings. Alibi includes a Python CLI and library, an MCP server and coding-agent skill, plus adapters for MCAP, LeRobot Parquet, CSV, JSON and paired video with tracked fiducials. It also includes timing-alignment and simulation-timestep studies. This repository is maintained by Isabella Sciences.
+Alibi stands for **Al**ternative **I**nterventions by **Bi**section. It is a trajectory diagnostics and falsification tool for failure analysis, system identification and sim-to-real studies in robotics, physical AI and control engineering. 
+
+This repository is maintained by Isabella Sciences.
+
+Alibi locates the first sustained disagreement between a recording and a reference using prefix indexing and bisection, then evaluates candidate interventions over fit and held-out windows. It produces a JSON report and a standalone browser replay, with WebGPU or WebGL 2 for robot replays and optional Foxglove markers for MCAP recordings. 
+
+Alibi includes a Python CLI and library, an MCP server and coding-agent skill, plus adapters for MCAP, LeRobot Parquet, CSV, JSON and paired video with tracked fiducials. It also includes timing-alignment and simulation-timestep studies.
 
 [Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md)
 
