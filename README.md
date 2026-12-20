@@ -1,12 +1,10 @@
-# Alibi
+<h1><img src="docs/media/banner.png" alt="Alibi"></h1>
 
-Find where a robot run first diverged. Test competing explanations.
+Alibi stands for **Al**ternative **I**nterventions by **Bi**section. It is a trajectory diagnostics and falsification tool for failure analysis, system identification and sim-to-real studies in robotics, physical AI and control engineering. Alibi locates the first sustained disagreement between a recording and a reference using prefix indexing and bisection, then evaluates candidate interventions over fit and held-out windows. It produces a JSON report and a standalone browser replay, with WebGPU or WebGL 2 for robot replays and optional Foxglove markers for MCAP recordings. Alibi includes a Python CLI and library, an MCP server and coding-agent skill, plus adapters for MCAP, LeRobot Parquet, CSV, JSON and paired video with tracked fiducials. It also includes timing-alignment and simulation-timestep studies. This repository is maintained by Isabella Sciences.
 
 [Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md)
 
 ![A simulated Panda arm rewinds from contact, then shows alternatives to the observed motion.](docs/media/replay.gif)
-
-Alibi locates a sustained mismatch between a recording and a reference, then compares alternative trajectories on a separate part of the run. The result is a local, single-file replay you can inspect and share.
 
 ```sh
 uvx --from git+https://github.com/isabella-sciences/alibi alibi demo pin-insertion --sweep --open
