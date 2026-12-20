@@ -39,6 +39,14 @@ At a 2 ms integration step, delays of 98 and 100 ms both produce impacts that ro
 
 The commands remain at 500 Hz. Press **D** in the replay, select **98 ms**, then press **T** to compare the first two integration steps. [Watch the comparison](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/two-milliseconds.mp4) or inspect the [24-run audit](docs/timestep.csv). The result depends on the contact model and numerical settings. It is not a hardware timing limit.
 
+## A slipping quadruped
+
+![A simulated Unitree Go2 on a slope, with alternative trajectories behind it.](docs/media/go2.png)
+
+On a 20° slope, the simulated Go2's front-right foot load diverges at **300 ms**. By **608 ms**, its body has moved 10 cm farther downhill than the reference. Alibi compares 64 ground-friction settings.
+
+[Open the Go2 replay](https://isabella-sciences.github.io/alibi/#case=9) · [Watch the Go2 film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4)
+
 ## Bring your own evidence
 
 | Input | What Alibi compares |
