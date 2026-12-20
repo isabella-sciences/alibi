@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Prepared the PyPI distribution and documented the shorter install command.
+
 ## 0.3.0
 
 - Renamed the project and CLI to Alibi. The Python distribution and import are `alibi-robotics` and `alibi_robotics`.

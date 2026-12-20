@@ -1,4 +1,4 @@
-<h1><img src="docs/media/banner.png" alt="Alibi"></h1>
+<h1><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/banner.png" alt="Alibi"></h1>
 
 Alibi stands for **Al**ternative **I**nterventions by **Bi**section. It is a trajectory diagnostics and falsification tool for failure analysis, system identification and sim-to-real studies in robotics, physical AI and control engineering. 
 
@@ -8,14 +8,14 @@ Alibi locates the first sustained disagreement between a recording and a referen
 
 Alibi includes a Python CLI and library, an MCP server and coding-agent skill, plus adapters for MCAP, LeRobot Parquet, CSV, JSON and paired video with tracked fiducials. It also includes timing-alignment and simulation-timestep studies.
 
-[Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md)
+[Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](https://github.com/isabella-sciences/alibi/blob/main/docs/method.md) · [Bring a recording](https://github.com/isabella-sciences/alibi/blob/main/docs/inputs.md)
 
-[Foxglove](docs/agents.md#foxglove-desktop) · [Agent skill](docs/agents.md#skill)
+[Foxglove](https://github.com/isabella-sciences/alibi/blob/main/docs/agents.md#foxglove-desktop) · [Agent skill](https://github.com/isabella-sciences/alibi/blob/main/docs/agents.md#skill)
 
-![A simulated Panda arm rewinds from contact, then shows alternatives to the observed motion.](docs/media/replay.gif)
+![A simulated Panda arm rewinds from contact, then shows alternatives to the observed motion.](https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/replay.gif)
 
 ```sh
-uvx --from git+https://github.com/isabella-sciences/alibi alibi demo pin-insertion --sweep --open
+uvx --from alibi-robotics alibi demo pin-insertion --open
 ```
 
 Install the coding-agent skill:
@@ -24,7 +24,7 @@ Install the coding-agent skill:
 npx skills add isabella-sciences/alibi
 ```
 
-The [browser replay](https://isabella-sciences.github.io/alibi/) needs no installation. Download [index.html](https://github.com/isabella-sciences/alibi/releases/latest/download/index.html) to use it offline. The `uvx` command installs from GitHub. Python 3.11 or newer is required. The distribution is named `alibi-robotics`, since an unrelated Python project already uses `alibi` on PyPI. This release is not published to PyPI.
+The [browser replay](https://isabella-sciences.github.io/alibi/) needs no installation. Download [index.html](https://github.com/isabella-sciences/alibi/releases/latest/download/index.html) to use it offline. The `uvx` command installs the `alibi-robotics` distribution from PyPI. Python 3.11 or newer is required. Add `--sweep` to include the intervention sweeps in the generated replay.
 
 ## A failure, rewound
 
@@ -38,7 +38,7 @@ In the replay, choose **Swarm** to show the alternatives and **Filter** to revea
 
 ## What changes the result?
 
-![Two simulated insertion trials with 98 ms and 100 ms command delays and a 30 mm target.](docs/media/threshold.jpg)
+![Two simulated insertion trials with 98 ms and 100 ms command delays and a 30 mm target.](https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/threshold.jpg)
 
 At a 2 ms integration step, delays of 98 and 100 ms both produce impacts that round to **834 N**. Only the 98 ms trial reaches the chosen **30 mm** depth. Halving the simulation step makes both trials fall short.
 
@@ -49,11 +49,11 @@ At a 2 ms integration step, delays of 98 and 100 ms both produce impacts that ro
 | 0.5 ms | 25.15 mm | 19.80 mm |
 | 0.25 ms | 23.91 mm | 18.04 mm |
 
-The commands remain at 500 Hz. Press **D** in the replay, select **98 ms**, then press **T** to compare the first two integration steps. [Watch the comparison](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/two-milliseconds.mp4) or inspect the [24-run audit](docs/timestep.csv). The result depends on the contact model and numerical settings. It is not a hardware timing limit.
+The commands remain at 500 Hz. Press **D** in the replay, select **98 ms**, then press **T** to compare the first two integration steps. [Watch the comparison](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/two-milliseconds.mp4) or inspect the [24-run audit](https://github.com/isabella-sciences/alibi/blob/main/docs/timestep.csv). The result depends on the contact model and numerical settings. It is not a hardware timing limit.
 
 ## A slipping quadruped
 
-[![A simulated Unitree Go2 slips on a slope as alternative trajectories are compared.](docs/media/go2-loop.gif)](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4)
+[![A simulated Unitree Go2 slips on a slope as alternative trajectories are compared.](https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/go2-loop.gif)](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4)
 
 On a 20° slope, the simulated Go2's front-right foot load diverges at **300 ms**. By **608 ms**, its body has moved 10 cm farther downhill than the reference. Alibi compares 64 ground-friction settings.
 
@@ -78,15 +78,15 @@ uv run alibi demo list
 
 Each run writes `index.html` and `report.json`. An MCAP with a mismatch also produces a separate Foxglove marker recording. The input stays untouched. The replay contains telemetry, so share it only with people who may see the source data.
 
-The **Blocked slot** example has twelve compatible offsets, including offsets in opposite directions. A separate measurement of the socket position can distinguish them. The [method](docs/method.md) also documents a masked fault that the available channels cannot reveal.
+The **Blocked slot** example has twelve compatible offsets, including offsets in opposite directions. A separate measurement of the socket position can distinguish them. The [method](https://github.com/isabella-sciences/alibi/blob/main/docs/method.md) also documents a masked fault that the available channels cannot reveal.
 
 ## One dataset, 50 episodes
 
 In every episode of the [LeRobot pick-and-place dataset](https://huggingface.co/datasets/lerobot/svla_so101_pickplace), state at frame i matched action at i − 4 best among shifts from zero to eight. Median RMS dropped from 5.50 to 1.57 logged units. The result describes alignment. Controller response and logging can both contribute.
 
-![RMS error across nine frame shifts, with 50 episode curves and their median.](docs/media/lag.svg)
+![RMS error across nine frame shifts, with 50 episode curves and their median.](https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/lag.svg)
 
-[Study and cross-check](docs/study.md) · [Episode results](docs/episodes.csv) · [Simulation regressions](docs/benchmark.csv)
+[Study and cross-check](https://github.com/isabella-sciences/alibi/blob/main/docs/study.md) · [Episode results](https://github.com/isabella-sciences/alibi/blob/main/docs/episodes.csv) · [Simulation regressions](https://github.com/isabella-sciences/alibi/blob/main/docs/benchmark.csv)
 
 ## Build and contribute
 
@@ -97,6 +97,6 @@ uv run --locked --all-extras pytest -q
 
 The solver runs on CPU. The robot viewer uses WebGPU or WebGL 2 and falls back to plots. Custom models and generic recordings use plots. Optional extras cover LeRobot, ROS 2, video and MCP.
 
-[Input contracts](docs/inputs.md) · [MCP and skill](docs/agents.md) · [Reproduce the media](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
+[Input contracts](https://github.com/isabella-sciences/alibi/blob/main/docs/inputs.md) · [MCP and skill](https://github.com/isabella-sciences/alibi/blob/main/docs/agents.md) · [Reproduce the media](https://github.com/isabella-sciences/alibi/blob/main/docs/development.md) · [Contributing](https://github.com/isabella-sciences/alibi/blob/main/CONTRIBUTING.md) · [Citation](https://github.com/isabella-sciences/alibi/blob/main/CITATION.cff)
 
-Original code is [MIT](LICENSE). Adapted [MuJoCo Menagerie models](alibi_robotics/models/NOTICE) retain [Apache 2.0](alibi_robotics/models/panda/LICENSE) and [BSD 3-Clause](alibi_robotics/models/go2/LICENSE). The [LeRobot excerpts](alibi_robotics/data/NOTICE) retain [Apache 2.0](alibi_robotics/data/LICENSE-2.0.txt).
+Original code is [MIT](https://github.com/isabella-sciences/alibi/blob/main/LICENSE). Adapted [MuJoCo Menagerie models](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/NOTICE) retain [Apache 2.0](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/panda/LICENSE) and [BSD 3-Clause](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/go2/LICENSE). The [LeRobot excerpts](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/data/NOTICE) retain [Apache 2.0](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/data/LICENSE-2.0.txt).
