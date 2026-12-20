@@ -2,9 +2,9 @@
 
 from pathlib import Path
 
-from phys_bisect.export import html, payload
-from phys_bisect.io import recorded
-from phys_bisect.physics import analyze, example
+from alibi_robotics.export import html, payload
+from alibi_robotics.io import recorded
+from alibi_robotics.physics import analyze, example
 
 
 def main():
@@ -28,7 +28,7 @@ def main():
         if tr.rig in ("panda", "go2"):
             import csv
 
-            from phys_bisect.sweep import add_sweep
+            from alibi_robotics.sweep import add_sweep
 
             add_sweep(tr, report, arrays)
             for label, name in (("sweep", tr.rig), ("fine_sweep", tr.rig + "-1ms")):
@@ -44,8 +44,8 @@ def main():
         cases.append(dict(id=str(i + 1), title=title, answer=answer, **data))
     output = Path("docs/index.html")
     source = html({"cases": cases})
-    notice = Path("phys_bisect/data/NOTICE").read_text(encoding="utf-8")
-    license_text = Path("phys_bisect/data/LICENSE-2.0.txt").read_text(encoding="utf-8")
+    notice = Path("alibi_robotics/data/NOTICE").read_text(encoding="utf-8")
+    license_text = Path("alibi_robotics/data/LICENSE-2.0.txt").read_text(encoding="utf-8")
     output.write_text(
         source + "\n<!--\n" + notice + "\n" + license_text + "\n-->\n",
         encoding="utf-8",

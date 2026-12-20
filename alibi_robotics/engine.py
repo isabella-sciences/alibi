@@ -89,7 +89,7 @@ def compare(
     i, steps = locate(severity, threshold, sustain)
     n = len(severity)
     result = dict(
-        schema="phys-bisect/1",
+        schema="alibi/1",
         source=trace.source,
         rig=trace.rig,
         samples=n,

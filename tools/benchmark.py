@@ -4,7 +4,7 @@ import argparse
 import csv
 import sys
 
-from phys_bisect.physics import CASES, Change, analyze, example
+from alibi_robotics.physics import CASES, Change, analyze, example
 
 
 def main():

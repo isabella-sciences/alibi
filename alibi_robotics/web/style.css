@@ -2,19 +2,19 @@
   box-sizing: border-box;
 }
 :root {
-  --bg: #090d11;
-  --line: #29313b;
-  --sub: #9eacba;
-  --green: #58e5b6;
-  --orange: #ff793c;
-  --red: #ff637a;
+  --bg: #111110;
+  --line: #393934;
+  --sub: #aaa99f;
+  --green: #94c1a0;
+  --orange: #d49a73;
+  --red: #d56c5d;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 body {
   margin: 0 auto;
   padding: 0 3vw;
   background: var(--bg);
-  color: #f2f5f9;
+  color: #efeee8;
   font:
     15px system-ui,
     sans-serif;
@@ -53,7 +53,7 @@ h1 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #aebac7;
+  color: #aaa99f;
   font: 14px var(--mono);
 }
 .space {
@@ -81,7 +81,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
-  background: #0d1319;
+  background: #181817;
 }
 .left {
   display: flex;
@@ -95,16 +95,16 @@ main {
   overflow: hidden;
   background: radial-gradient(
     ellipse at 50% 38%,
-    #23313f 0%,
-    #131b24 48%,
-    #080d13 100%
+    #292926 0%,
+    #1a1a18 48%,
+    #10100f 100%
   );
 }
 #stage:before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(#abbfdc25 0.8px, transparent 0.9px);
+  background-image: radial-gradient(#aaa99a18 0.8px, transparent 0.9px);
   background-size: 15px 15px;
   mask-image: linear-gradient(90deg, black, transparent 60%, black);
 }
@@ -127,7 +127,7 @@ main {
   pointer-events: none;
 }
 .head .eyebrow {
-  color: #bbc8d6;
+  color: #bcbab0;
 }
 .head strong {
   display: block;
@@ -143,8 +143,8 @@ button,
 select {
   appearance: none;
   border: 1px solid var(--line);
-  background: #10171f;
-  color: #ccd6e1;
+  background: #1b1b19;
+  color: #dad9d1;
   cursor: pointer;
   font:
     13px system-ui,

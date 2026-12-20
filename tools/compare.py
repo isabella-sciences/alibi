@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from playwright.sync_api import sync_playwright
 
-from phys_bisect.articulated import alter, controls, start_state
-from phys_bisect.physics import simulate
+from alibi_robotics.articulated import alter, controls, start_state
+from alibi_robotics.physics import simulate
 
 
 def trials():

@@ -1,11 +1,11 @@
 ---
-name: phys-bisect
-description: Locate sustained discrepancies in paired robot commands and measurements from MCAP, LeRobot Parquet, CSV or JSON. Compare candidate trajectories with phys-bisect, inspect competing fits and export a local replay.
+name: alibi
+description: Locate sustained discrepancies in paired robot commands and measurements from MCAP, LeRobot Parquet, CSV or JSON. Compare candidate trajectories with alibi, inspect competing fits and export a local replay.
 ---
 
 # Diagnose a robot trace
 
-Use the configured phys-bisect MCP server, the installed CLI, or `uv run phys-bisect` from the repository. For an example without a recording use `demo pin-insertion`. The example is synthetic.
+Use the configured alibi MCP server, the installed CLI, or `uv run alibi` from the repository. For an example without a recording use `demo pin-insertion`. The example is synthetic.
 
 ## Establish what the signals mean
 
@@ -14,7 +14,7 @@ Check units, clock origin, action semantics, sample rate and axis order before c
 ## Run the comparison
 
 - With MCP, call `bisect_trajectory` on a demo name or a relative file under the configured root. Use `verify_hypothesis` with the exact family and label to recheck a candidate. `propose_intervention` suggests independent evidence.
-- The CLI accepts `phys-bisect trace.mcap --topic /servo --action target --observed position --json`. Use `--scale` with a comma-separated positive tolerance per channel. A paired log without an explicit physics model gets a tracking screen. Only use `--model` on trusted local MJCF with aligned reset state and units.
+- The CLI accepts `alibi trace.mcap --topic /servo --action target --observed position --json`. Use `--scale` with a comma-separated positive tolerance per channel. A paired log without an explicit physics model gets a tracking screen. Only use `--model` on trusted local MJCF with aligned reset state and units.
 - For the simulated Panda or Go2 cases, `sweep_interventions` tests a delay or ground coefficient. The Panda returns two integration steps. Report any change in verdict. These trials cannot establish hardware limits.
 - Use `export_ghost_html` when a local artifact is useful. Keep exported telemetry private. For Foxglove, inspect the separate marker MCAP alongside the source. A timestamped mismatch is evidence of disagreement only.
 

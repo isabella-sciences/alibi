@@ -13,7 +13,7 @@ def test_stdio(tmp_path):
     async def check():
         params = mcp.StdioServerParameters(
             command=sys.executable,
-            args=["-m", "phys_bisect", "mcp", "--root", str(tmp_path)],
+            args=["-m", "alibi_robotics", "mcp", "--root", str(tmp_path)],
             env=dict(os.environ),
         )
         async with stdio_client(params) as streams, mcp.ClientSession(*streams) as s:

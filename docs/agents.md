@@ -2,14 +2,14 @@
 
 ## Skill
 
-Point your skill manager at [skills/phys-bisect](../skills/phys-bisect). In a checkout with the skills CLI available you can use `npx skills add . --skill phys-bisect`. The skill describes signal validation and evidence reporting. It assumes the package, checkout or MCP server is accessible. The Claude plugin manifest also references the same skill.
+Point your skill manager at [skills/alibi](../skills/alibi). In a checkout with the skills CLI available you can use `npx skills add . --skill alibi`. The skill describes signal validation and evidence reporting. It assumes the package, checkout or MCP server is accessible. The Claude plugin manifest also references the same skill.
 
 Try asking an agent to compare `examples/jam.mcap` with `shifted-socket` and explain why one trace has multiple plausible fits. Ask for a measurement that could distinguish the alternatives.
 
 ## Stdio server
 
 ```sh
-uv run --extra agent phys-bisect mcp --root ./examples
+uv run --extra agent alibi mcp --root ./examples
 ```
 
 For a client that accepts JSON, replace the two paths with absolute local paths.
@@ -17,15 +17,15 @@ For a client that accepts JSON, replace the two paths with absolute local paths.
 ```json
 {
   "mcpServers": {
-    "phys-bisect": {
+    "alibi": {
       "command": "uv",
-      "args": ["--directory", "/path/to/phys-bisect", "run", "--extra", "agent", "phys-bisect", "mcp", "--root", "/path/to/recordings"]
+      "args": ["--directory", "/path/to/alibi", "run", "--extra", "agent", "alibi", "mcp", "--root", "/path/to/recordings"]
     }
   }
 }
 ```
 
-For a Codex-style TOML configuration, use the same command and arguments under `[mcp_servers.phys-bisect]`. Add `--extra lerobot` or `--extra ros2` before the executable name for the corresponding input format.
+For a Codex-style TOML configuration, use the same command and arguments under `[mcp_servers.alibi]`. Add `--extra lerobot` or `--extra ros2` before the executable name for the corresponding input format.
 
 | Tool | Result |
 | --- | --- |
@@ -41,6 +41,6 @@ The MCP server accepts regular MCAP, CSV, JSON and Parquet files beneath its roo
 
 ## Foxglove Desktop
 
-[Foxglove Local MCP](https://docs.foxglove.dev/docs/agents/mcp-server) is a separate server. Use Desktop's Connect flow in a supported client. For direct discovery, supply `FOXGLOVE_MCP_TOKEN` to the CLI process using your local secret manager, then run `uv run --extra agent phys-bisect foxglove`. This requests the local tool catalog at `http://127.0.0.1:7333/mcp`. It invokes no tool and does not copy an authentication file. Never commit a token.
+[Foxglove Local MCP](https://docs.foxglove.dev/docs/agents/mcp-server) is a separate server. Use Desktop's Connect flow in a supported client. For direct discovery, supply `FOXGLOVE_MCP_TOKEN` to the CLI process using your local secret manager, then run `uv run --extra agent alibi foxglove`. This requests the local tool catalog at `http://127.0.0.1:7333/mcp`. It invokes no tool and does not copy an authentication file. Never commit a token.
 
-Use Foxglove to inspect the recording and choose a synchronized topic. Give phys-bisect the local MCAP path and field mapping. The returned sidecar is an ordinary MCAP file. The local discovery client does not stream the live Foxglove tab or write remote events.
+Use Foxglove to inspect the recording and choose a synchronized topic. Give Alibi the local MCAP path and field mapping. The returned sidecar is an ordinary MCAP file. The local discovery client does not stream the live Foxglove tab or write remote events.

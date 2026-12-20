@@ -5,10 +5,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from phys_bisect.articulated import FORK, example_robot
-from phys_bisect.io import load
-from phys_bisect.physics import analyze
-from phys_bisect.sweep import interventions
+from alibi_robotics.articulated import FORK, example_robot
+from alibi_robotics.io import load
+from alibi_robotics.physics import analyze
+from alibi_robotics.sweep import interventions
 
 
 @pytest.mark.parametrize(

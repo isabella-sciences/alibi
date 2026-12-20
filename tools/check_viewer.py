@@ -6,7 +6,7 @@ import mujoco as mj
 import numpy as np
 from playwright.sync_api import sync_playwright
 
-from phys_bisect.articulated import model
+from alibi_robotics.articulated import model
 
 
 def check_pose(page, key):
@@ -85,12 +85,18 @@ def check():
             backend = p.evaluate("replay.engine")
             print(key, backend, flush=True)
             assert backend == ("WebGL 2" if flag else "WebGPU")
+            assert p.evaluate("replay.state.swarm") == 0
+            assert not p.evaluate("replay.state.detail")
+            click(p, "Data")
+            assert p.evaluate("replay.state.detail")
+            click(p, "Data")
+            click(p, "Swarm")
             assert p.evaluate("replay.state.swarm") == 64
             check_pose(p, key)
-            click(p, "Event")
+            click(p, "Contact" if key == "panda" else "Slip")
             assert p.evaluate("replay.state.index") == (610 if key == "panda" else 304)
             check_pose(p, key)
-            click(p, "t*")
+            click(p, "Mismatch")
             assert p.evaluate("replay.state.index") == (174 if key == "panda" else 150)
             for k in range(1, 6):
                 p.keyboard.press(str(k))

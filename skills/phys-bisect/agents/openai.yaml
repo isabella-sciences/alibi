@@ -1,4 +1,0 @@
-interface:
-  display_name: "phys-bisect"
-  short_description: "Inspect robot traces and compare competing explanations"
-  default_prompt: "Use $phys-bisect to find the first sustained mismatch in this robot recording and explain which candidate models still fit."

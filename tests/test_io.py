@@ -4,10 +4,10 @@ import numpy as np
 import pytest
 from mcap.reader import make_reader
 
-from phys_bisect.cli import main
-from phys_bisect.export import save
-from phys_bisect.io import load, recorded, video, write_mcap
-from phys_bisect.physics import analyze, example
+from alibi_robotics.cli import main
+from alibi_robotics.export import save
+from alibi_robotics.io import load, recorded, video, write_mcap
+from alibi_robotics.physics import analyze, example
 
 
 def test_mcap_roundtrip_and_marker(tmp_path):
@@ -23,7 +23,7 @@ def test_mcap_roundtrip_and_marker(tmp_path):
     assert path.read_bytes() == before
     with (tmp_path / "marker.mcap").open("rb") as f:
         schema, ch, msg = next(make_reader(f).iter_messages())
-        assert schema.name == "foxglove.Log" and ch.topic == "/phys/bisect"
+        assert schema.name == "foxglove.Log" and ch.topic == "/alibi/event"
         assert msg.log_time == t.epoch_ns + 382_000_000
         assert json.loads(msg.data)["timestamp"] == {"sec": 1700000000, "nsec": 882000001}
     with pytest.raises(FileExistsError):

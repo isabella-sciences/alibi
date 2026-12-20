@@ -4,7 +4,7 @@ Zakka, Kevin and Tassa, Yuval and MuJoCo Menagerie Contributors, 2022.
 Panda model under Apache 2.0. See panda/LICENSE.
 Go2 model copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics").
 BSD 3-Clause. See go2/LICENSE.
-Modifications by phys-bisect contributors: separated and simplified visual surfaces,
+Modifications by alibi contributors: separated and simplified visual surfaces,
 added tools, fixtures, incline and sensor sites, changed actuators for the Go2
 stance servo, changed integrator settings and added Panda gravity compensation.
 All experiments are synthetic. No affiliation with or endorsement by the model

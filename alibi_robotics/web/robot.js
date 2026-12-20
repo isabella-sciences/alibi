@@ -41,10 +41,10 @@ const robotFS = `
   let strip = smoothstep(0.90,0.985,dot(reflected,normalize(vec3f(0.4,0.2,1.0))));
   let band = pow(max(0.0,1.0-abs(reflected.y-0.36)),14.0);
   let side = pow(max(0.0,1.0-abs(reflected.x+0.78)),12.0);
-  let back = vec3f(.44,.7,1.0)*f*.25;
-  let spec = vec3f(.88,.93,1.0)*(strip*.145+band*.091+side*.093+rim*.14);
-  let lit = vec3f(.255,.282,.322)+vec3f(.50,.49,.46)*k+vec3f(.16,.165,.18)*top+back;
-  var rgb = color.xyz*lit+spec+vec3f(.15,.26,.42)*rim;
+  let back = vec3f(.70,.69,.65)*f*.16;
+  let spec = vec3f(.91,.90,.87)*(strip*.10+band*.07+side*.07+rim*.07);
+  let lit = vec3f(.255,.25,.24)+vec3f(.50,.49,.46)*k+vec3f(.16,.16,.15)*top+back;
+  var rgb = color.xyz*lit+spec+vec3f(.10,.095,.085)*rim;
   var alpha = 1.0;
   if(mode==0.0 || mode==2.0){
     let dist = length(world.xy-target.xy);
@@ -52,7 +52,7 @@ const robotFS = `
     if(mode==2.0){rgb=rgb*.83+vec3f(.22,.036,.009)*close;}
     let fres = pow(max(0.0,dot(reflected,normalize(vec3f(-.45,-.45,.8)))),13.0);
     rgb=rgb+vec3f(.09,.11,.13)*fres;
-    if(color.w<0.0){rgb=mix(rgb,vec3f(.055,1.0,.62),.32+.55*rim)+vec3f(.0,.38,.15)*rim;}
+    if(color.w<0.0){rgb=mix(rgb,vec3f(.42,.68,.52),.25+.35*rim)+vec3f(.04,.12,.06)*rim;}
     let gap = 1.0-smoothstep(0.0,.042,abs(world.y));
     if(dir.w<0.5 && world.z<.197 && world.x>.30){rgb=rgb*(1.0-.67*gap);}
     if(dir.w<0.5 && color.r>.93 && color.g<.53){rgb=rgb+vec3f(.28,.049,.004);}
@@ -63,18 +63,18 @@ const robotFS = `
     }
   }
   if(mode==1.0){
-    rgb=vec3f(.20,.66,.86)*(.5+z*.8)+vec3f(.2,.25,.3)*top;
+    rgb=vec3f(.65,.66,.64)*(.5+z*.6)+vec3f(.16,.16,.15)*top;
     if(color.r>color.g+.3){rgb=vec3f(1.0,.42,.07);}
     alpha=.69;
   }
   if(mode==3.0){
-    rgb=vec3f(.19,.86,1.0)*(.42+.75*z);
+    rgb=vec3f(.75,.76,.72)*(.42+.55*z);
     if(color.r>color.g+.3){rgb=vec3f(1.0,.42,.07);}
   }
   if(mode==4.0){
-    rgb=vec3f(1.0,.037,.106);
-    alpha=abs(color.w)*.30;
-    if(color.w<0.0){rgb=vec3f(.06,1.0,.65);alpha=abs(color.w)*.94;}
+    rgb=vec3f(.82,.31,.25);
+    alpha=abs(color.w)*.26;
+    if(color.w<0.0){rgb=vec3f(.47,.74,.55);alpha=abs(color.w)*.82;}
   }
   if(mode==5.0){
     let planeX=world.x*select(1.0,1.06417777,dir.w>.5);
@@ -85,18 +85,16 @@ const robotFS = `
     let hair=1.0-min(min(grid.x,grid.y),1.0);
     let dotgrid=1.0-smoothstep(.45,1.68,length(minor));
     let light = 1.0-smoothstep(.0,2.3,length(world.xyz-target.xyz));
-    rgb=vec3f(.047,.061,.082)+vec3f(.068,.093,.118)*light;
-    rgb=rgb+vec3f(.095,.12,.158)*hair*.79+vec3f(.043,.06,.08)*dotgrid;
+    rgb=vec3f(.055,.055,.052)+vec3f(.04,.04,.037)*light;
+    rgb=rgb+vec3f(.065,.065,.06)*hair*.40+vec3f(.016,.016,.015)*dotgrid;
     if(dir.w>.5){
       let edge=abs(abs(world.y)-.47);
-      if(edge<.009 || (edge<.04 && fract(planeX*13.0+world.y*14.0)<.46)){
-        rgb=vec3f(.87,.50,.075);
-      }
-      if(abs(world.y)<.002){rgb=vec3f(.61,.71,.78);}
+      if(edge<.003){rgb=vec3f(.21,.21,.19);}
+      if(abs(world.y)<.002){rgb=vec3f(.22,.22,.20);}
     }else{
       let distance=length(world.xy);
       let ring=1.0-smoothstep(.0,.003,abs(distance-.53));
-      rgb=rgb+vec3f(.38,.49,.56)*ring;
+      rgb=rgb+vec3f(.11,.11,.10)*ring;
       let bounds=max(abs(world.x-.48)-.2,abs(world.y)-.374);
       rgb=rgb*smoothstep(-.015,.086,bounds)*(.23+.77*smoothstep(.10,.24,distance));
     }
@@ -302,7 +300,7 @@ function robotGL(c, m) {
   gl.enable(gl.BLEND);
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
-  gl.clearColor(0.025, 0.035, 0.051, 1);
+  gl.clearColor(0.025, 0.025, 0.024, 1);
   return (p, bones, list) => {
     gl.viewport(0, 0, c.width, c.height);
     gl.depthMask(true);
@@ -317,7 +315,7 @@ function robotGL(c, m) {
       gl.bindVertexArray(vaos[kind]);
       gl.depthMask(mode !== 4 && mode !== 6);
       gl.depthFunc(mode === 4 ? gl.LESS : gl.LEQUAL);
-      gl.blendFunc(gl.SRC_ALPHA, mode === 4 ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
       if (kind === "floor" || kind === "dots")
         gl.drawArrays(kind === "dots" ? gl.POINTS : gl.TRIANGLES, 0, n);
       else
@@ -367,7 +365,7 @@ async function robotGPU(c, m) {
       target.blend = {
         color: {
           srcFactor: "src-alpha",
-          dstFactor: kind === "ghost" ? "one" : "one-minus-src-alpha",
+          dstFactor: "one-minus-src-alpha",
         },
         alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha" },
       };
@@ -437,7 +435,7 @@ async function robotGPU(c, m) {
           view: color.createView(),
           resolveTarget: ctx.getCurrentTexture().createView(),
           loadOp: "clear",
-          clearValue: [0.025, 0.035, 0.051, 1],
+          clearValue: [0.025, 0.025, 0.024, 1],
           storeOp: "discard",
         },
       ],

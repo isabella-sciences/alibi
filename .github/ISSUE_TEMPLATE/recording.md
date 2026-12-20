@@ -6,7 +6,7 @@ title: "Recording compatibility"
 
 ## What did you expect?
 
-## What did phys-bisect report?
+## What did alibi report?
 
 ## Minimal reproduction
 

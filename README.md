@@ -1,97 +1,82 @@
-# phys-bisect
+# Alibi
 
-[![checks](https://github.com/isabella-sciences/phys-bisect/actions/workflows/check.yml/badge.svg)](https://github.com/isabella-sciences/phys-bisect/actions/workflows/check.yml) [![release](https://img.shields.io/github/v/release/isabella-sciences/phys-bisect)](https://github.com/isabella-sciences/phys-bisect/releases/latest) [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
+Find where a robot run first diverged. Test competing explanations.
 
-**The pin hits the rim at 1,220 ms. The first joint was already off course at 348 ms.**
+[Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md)
 
-[Open the interactive replay](https://isabella-sciences.github.io/phys-bisect/) · [Download the offline replay](https://github.com/isabella-sciences/phys-bisect/releases/latest/download/index.html) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md) · [Agent tools](docs/agents.md)
+![A simulated Panda arm rewinds from contact, then shows alternatives to the observed motion.](docs/media/replay.gif)
 
-![A simulated Panda strikes a rim. The arm rewinds, 64 alternatives fan out in red and a single compatible trajectory remains in green.](docs/media/replay.gif)
-
-phys-bisect finds the first sustained disagreement between a robot log and a prediction. It then replays alternative explanations and shows which ones still fit later in the recording.
-
-[Watch Panda · 18 s](https://github.com/isabella-sciences/phys-bisect/releases/download/v0.2.0/panda-18s.mp4) · [Watch Go2 · 9 s](https://github.com/isabella-sciences/phys-bisect/releases/download/v0.2.0/go2-slip.mp4) · [Watch timestep comparison · 11 s](https://github.com/isabella-sciences/phys-bisect/releases/download/v0.2.0/two-milliseconds.mp4) · [Vertical cut](https://github.com/isabella-sciences/phys-bisect/releases/download/v0.2.0/panda-vertical-18s.mp4)
-
-The films show simulated motion. Camera moves and controls are scripted, and the CLI segment replays captured output.
+Alibi locates a sustained mismatch between a recording and a reference, then compares alternative trajectories on a separate part of the run. The result is a local, single-file replay you can inspect and share.
 
 ```sh
-uvx --from git+https://github.com/isabella-sciences/phys-bisect phys-bisect demo pin-insertion --sweep --open
+uvx --from git+https://github.com/isabella-sciences/alibi alibi demo pin-insertion --sweep --open
 ```
 
-In a checkout, run `uvx --from . phys-bisect examples/jam.mcap --sweep --open`. [Try the browser replay](https://isabella-sciences.github.io/phys-bisect/) or download [index.html](https://github.com/isabella-sciences/phys-bisect/releases/latest/download/index.html) and open it from disk. All ten cases run offline. The package is installed from GitHub using the command above.
+The [browser replay](https://isabella-sciences.github.io/alibi/) needs no installation. Download [index.html](https://github.com/isabella-sciences/alibi/releases/latest/download/index.html) to use it offline. The command above installs from GitHub. Python 3.11 or newer is required. The distribution is named `alibi-robotics`, since an unrelated Python project already uses `alibi` on PyPI. This release is not published to PyPI.
 
-## Find the first bad sample
+## A failure, rewound
 
-In this **simulated Franka Panda** run, the arm swings into position and lowers a pin. Joint 1 gets its commands late. The joints controlling descent keep their original schedule.
+In the simulated Panda example, the pin contacts the rim at **1,220 ms**. The first sustained joint mismatch starts at **348 ms**, with two additional samples confirming it at 352 ms.
 
-| Time | What the recording shows |
-| ---: | --- |
-| 300 ms | All 64 trials start from the same saved state. |
-| 348 ms | Joint 1 leaves tolerance. Two more samples confirm the mismatch at 352 ms. |
-| 1,220 ms | The pin loads the rim, 872 ms after the first mismatch. |
-| 1,340 ms | The scoring window ends. The remaining 660 ms test the predictions. |
+Alibi tests 64 alternatives from the same saved state. A **240 ms joint-command delay** is the only candidate that passes both the fit and held-out windows. The injected fault is in the candidate grid and the synthetic observation shares the simulator's model. A passing candidate is an explanation consistent with these measurements, not proof of a real-world cause.
 
-Only the **240 ms command delay** passes both gates. Its predicted tip load differs from the recorded signal by **0.180 N RMS** on the reserved tail. The injected fault is in the candidate list and the simulated data share the solver’s model. Try **Cases → Blocked slot** to see what happens when twelve offsets fit the same trace, including offsets in opposite directions.
+In the replay, choose **Swarm** to show the alternatives and **Filter** to reveal those that pass. **Data** opens the signal plot. Drag to orbit, scrub the timeline, or use **Blind test** before looking at the result.
 
-**Try it blind.** Select **Blind test** before filtering. Drag to orbit, scrub the trace, then use **F** to filter and **S** to restore the swarm. Keys **1–5** switch between RGB, wireframe, contact forces, points and depth. **Space** plays, **R** resets. **Scores** opens every candidate.
+[Panda film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Vertical film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda-vertical.mp4) · [Go2 film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4)
 
-## Would two milliseconds change the outcome?
+## What changes the result?
 
-![Two MuJoCo trials with the same 2 ms integration step. Peak forces both round to 834 N. The 98 ms delay reaches 31.99 mm and the 100 ms delay reaches 29.49 mm.](docs/media/threshold.jpg)
+![Two simulated insertion trials with 98 ms and 100 ms command delays and a 30 mm target.](docs/media/threshold.jpg)
 
-Both impacts round to **834 N**. Only the left pin reaches the chosen **30 mm** depth. Now keep both command streams identical and halve the simulator timestep.
+At a 2 ms integration step, delays of 98 and 100 ms both produce impacts that round to **834 N**. Only the 98 ms trial reaches the chosen **30 mm** depth. Halving the simulation step makes both trials fall short.
 
-| Integration step | 98 ms delay | 100 ms delay | Trials reaching 30 mm in this pair |
-| --- | ---: | ---: | ---: |
-| [2 ms](docs/panda-sweep.csv) | 31.99 mm | 29.49 mm | 1 |
-| [1 ms](docs/panda-1ms-sweep.csv) | 28.57 mm | 24.57 mm | 0 |
-| [0.5 ms](docs/timestep.csv) | 25.15 mm | 19.80 mm | 0 |
-| [0.25 ms](docs/timestep.csv) | 23.91 mm | 18.04 mm | 0 |
+| Physics step | 98 ms delay | 100 ms delay |
+| --- | ---: | ---: |
+| 2 ms | 31.99 mm | 29.49 mm |
+| 1 ms | 28.57 mm | 24.57 mm |
+| 0.5 ms | 25.15 mm | 19.80 mm |
+| 0.25 ms | 23.91 mm | 18.04 mm |
 
-The verdict changed with the integration step. This boundary is a property of a particular simulation. Deriving a hardware timing limit would require independent measurements and a validated contact model.
+The commands remain at 500 Hz. Press **D** in the replay, select **98 ms**, then press **T** to compare the first two integration steps. [Watch the comparison](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/two-milliseconds.mp4) or inspect the [24-run audit](docs/timestep.csv). The result depends on the contact model and numerical settings. It is not a hardware timing limit.
 
-Press **D** for **Sweep**, choose **98 ms**, then press **T** to switch integration steps. Use the arrow keys to test neighboring delays. The two 121-run sweeps measure task outcomes independently of the 64 fits. Commands update at 500 Hz throughout. [Inspect the experiment](docs/method.md#numerical-sensitivity).
+## Bring your own evidence
 
-## When a foot starts to slide
-
-![Simulated Unitree Go2 on a 20 degree ramp, with trajectories under different ground friction settings.](docs/media/go2.png)
-
-A simulated **Unitree Go2** holds a stance on a 20° ramp. The right front foot load diverges at **300 ms**. The base moves 10 cm farther downhill than the nominal run by **608 ms**. Of 64 friction coefficients, only **μ = 0.14** fits the recorded channels. [Inspect the slope sweep](docs/go2-sweep.csv).
-
-```sh
-uv run phys-bisect examples/slip.mcap --sweep --open
-uv run phys-bisect demo shifted-socket --open
-uv run phys-bisect demo double-fault --open
-uv run phys-bisect demo list
-```
-
-## What do real recordings show?
-
-In all 50 episodes of a [LeRobot pick-and-place dataset](https://huggingface.co/datasets/lerobot/svla_so101_pickplace), state at frame i most closely matched action at i − 4 among shifts from zero to eight. Median error fell from 5.50 to 1.57 logged units. Controller response and logging alignment can both contribute. The data alone cannot separate them.
-
-![Median RMS is lowest at four frames. Thin lines show each of 50 episodes.](docs/media/lag.svg)
-
-[Read the experiment and cross-check](docs/study.md) · [Episode results](docs/episodes.csv) · [80 simulation regressions](docs/benchmark.csv)
-
-## Use your own data
-
-| Input | Comparison |
+| Input | What Alibi compares |
 | --- | --- |
-| MCAP, CSV, JSON or LeRobot Parquet | Synchronized commands and observations in the same units. Test shifts and first-order responses. |
-| A trusted MJCF plus aligned telemetry | Replay from reset. Test individual actuator delays against joint and sensor observations. |
-| Two synchronized videos | Compare single colored fiducial tracks in pixels. |
-| Included fixtures | Replay the Panda, Go2 and six Cartesian experiments, or inspect five recorded LeRobot excerpts. |
+| MCAP, CSV, JSON or LeRobot Parquet | Synchronized command and observation channels |
+| Trusted MJCF with aligned telemetry | Simulated actuator-delay alternatives |
+| Two synchronized videos | Colored fiducial tracks in pixels |
+| Included examples | Panda, Go2, Cartesian cases and five recorded LeRobot excerpts |
 
-Each run writes a standalone `index.html` and a `report.json`. MCAP input with a mismatch also produces a separate `marker.mcap` for Foxglove. The original stays untouched. The HTML contains telemetry. Only share it with people who can see the source data.
+From a checkout:
 
-Python 3.11+ runs the solver on CPU. Install from a checkout with `uv tool install .`. The robot viewer uses WebGPU or WebGL 2 and can fall back to signal plots. Custom models and generic recordings use plots. Optional extras include `lerobot`, `ros2`, `video`, `agent` and `dev`.
+```sh
+uv run alibi examples/slip.mcap --sweep --open
+uv run alibi demo shifted-socket --open
+uv run alibi demo list
+```
 
-[Input contracts](docs/inputs.md) · [Five MCP tools and skill](docs/agents.md) · [Reproduce the experiments and films](docs/development.md) · [A fault the log misses](docs/method.md#the-masked-fault)
+Each run writes `index.html` and `report.json`. An MCAP with a mismatch also produces a separate Foxglove marker recording. The input stays untouched. The replay contains telemetry, so share it only with people who may see the source data.
 
-Original code under [MIT](LICENSE). Adapted [MuJoCo Menagerie models](phys_bisect/models/NOTICE) retain [Apache 2.0](phys_bisect/models/panda/LICENSE) and [BSD 3-Clause](phys_bisect/models/go2/LICENSE). The five [LeRobot excerpts](phys_bisect/data/NOTICE) retain [Apache 2.0](phys_bisect/data/LICENSE-2.0.txt).
+The **Blocked slot** example has twelve compatible offsets, including offsets in opposite directions. A separate measurement of the socket position can distinguish them. The [method](docs/method.md) also documents a masked fault that the available channels cannot reveal.
 
-## Contribute and cite
+## One dataset, 50 episodes
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and issue guidance. The [citation file](CITATION.cff) identifies this software and release. Please include the commit or release version when reporting an experiment.
+In every episode of the [LeRobot pick-and-place dataset](https://huggingface.co/datasets/lerobot/svla_so101_pickplace), state at frame i matched action at i − 4 best among shifts from zero to eight. Median RMS dropped from 5.50 to 1.57 logged units. The result describes alignment. Controller response and logging can both contribute.
 
-Built by Isabella Sciences.
+![RMS error across nine frame shifts, with 50 episode curves and their median.](docs/media/lag.svg)
+
+[Study and cross-check](docs/study.md) · [Episode results](docs/episodes.csv) · [Simulation regressions](docs/benchmark.csv)
+
+## Build and contribute
+
+```sh
+uv sync --locked --all-extras
+uv run --locked --all-extras pytest -q
+```
+
+The solver runs on CPU. The robot viewer uses WebGPU or WebGL 2 and falls back to plots. Custom models and generic recordings use plots. Optional extras cover LeRobot, ROS 2, video and MCP.
+
+[Input contracts](docs/inputs.md) · [MCP and skill](docs/agents.md) · [Reproduce the media](docs/development.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff)
+
+Original code is [MIT](LICENSE). Adapted [MuJoCo Menagerie models](alibi_robotics/models/NOTICE) retain [Apache 2.0](alibi_robotics/models/panda/LICENSE) and [BSD 3-Clause](alibi_robotics/models/go2/LICENSE). The [LeRobot excerpts](alibi_robotics/data/NOTICE) retain [Apache 2.0](alibi_robotics/data/LICENSE-2.0.txt).

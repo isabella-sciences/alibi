@@ -7,7 +7,7 @@ from pathlib import Path
 
 import mujoco as mj
 
-ROOT = Path("phys_bisect/models")
+ROOT = Path("alibi_robotics/models")
 
 
 def prepare(src, short):

@@ -1,8 +1,7 @@
-"""Capture the real local browser viewport and replay a fresh, unmodified CLI transcript."""
+"""Render choreographed views of real simulation poses using the offline viewer."""
 
 import argparse
 import base64
-import json
 import os
 import subprocess
 import tempfile
@@ -23,13 +22,12 @@ def main():
     out.parent.mkdir(exist_ok=True, parents=True)
     go = args.variant in ("go2", "dog")
     log = "slip" if go else "jam"
-    command = ["uvx", "--from", ".", "phys-bisect", f"examples/{log}.mcap"]
+    command = ["uvx", "--from", ".", "alibi", f"examples/{log}.mcap"]
     env = dict(os.environ, PYTHONUTF8="1")
     env.pop("PYTHONPATH", None)
     captured = subprocess.run(
         command, capture_output=True, text=True, encoding="utf-8", env=env, check=True
     )
-    transcript = captured.stdout.split("  Replay    ")[0].rstrip()
     html_path = Path(captured.stdout.split("  Replay    ")[1].strip().removeprefix("file:///"))
     if os.name != "nt":
         html_path = Path("/") / html_path
@@ -38,17 +36,10 @@ def main():
     html_path = Path(unquote(str(html_path)))
     with tempfile.TemporaryDirectory(dir=out.parent) as folder, sync_playwright() as pw:
         file = Path(folder) / "replay.html"
-        init = (
-            "window.command="
-            + json.dumps(" ".join(command))
-            + ";window.transcript="
-            + json.dumps(transcript)
-            + ";"
-        )
         source = Path(__file__).with_name("film.js").read_text(encoding="utf-8")
         page = html_path.read_text(encoding="utf-8")
         file.write_text(
-            page.replace("</body>", "<script>" + init + source + "</script></body>"),
+            page.replace("</body>", "<script>" + source + "</script></body>"),
             encoding="utf-8",
         )
         browser = pw.chromium.launch(
@@ -76,11 +67,11 @@ def main():
         fmt = args.variant
         if fmt == "proof":
             viewport(960, 540)
-            for t in [0.1, 0.93, 1.84, 2.68, 5.51, 7.8, 9.8, 11.3, 12.77, 14.12, 15, 16.8, 17.85]:
+            for t in [0.1, 0.93, 1.84, 3.4, 4.8, 5.8, 7.8, 9.8, 11.3, 12.77, 14.7]:
                 (out.parent / f"frame{int(t * 10)}.jpg").write_bytes(frame(t, "wide"))
             (out.parent / "cover.png").write_bytes(frame(0, "card", True))
             viewport(540, 960)
-            for t in [0.86, 5.57, 9.04, 12.75, 16.51]:
+            for t in [0.86, 4.2, 7.4, 10.7, 14.2]:
                 (out.parent / f"short{int(t * 10)}.jpg").write_bytes(frame(t, "tall"))
         elif fmt in ("card", "portrait", "dog"):
             viewport(1920, 1080)
@@ -88,7 +79,7 @@ def main():
         else:
             w, h = (1080, 1920) if fmt == "tall" else (864, 486) if fmt == "loop" else (1920, 1080)
             viewport(w, h)
-            length = 9 if go else 12 if fmt == "loop" else 18
+            length = 9 if go else 10 if fmt == "loop" else 15
             fps = 12 if fmt == "loop" else 60
             cmd = [
                 "ffmpeg",
@@ -123,36 +114,6 @@ def main():
             try:
                 for i in range(length * fps):
                     t = i / fps
-                    if not go:
-                        # Send real viewer input at edit boundaries. Pin the camera and
-                        # simulation sample per frame to remove browser scheduling jitter.
-                        norm = 1.5 if fmt == "loop" else 1
-                        if i == round(2.15 * fps / norm):
-                            tab.mouse.move(0.61 * w, h - h * 0.126)
-                            tab.mouse.down()
-                        if 2.15 < t * norm < 3.16:
-                            u = (t * norm - 2.15) / 1.01
-                            tab.mouse.move(w * (0.61 - 0.436 * u * u * (3 - 2 * u)), h - h * 0.126)
-                        if i == round(3.16 * fps / norm):
-                            tab.mouse.up()
-                        for sec, key in [
-                            (0.67, "3"),
-                            (2.36, "1"),
-                            (6.65, "s"),
-                            (9.94, "f"),
-                            (13.75, "2"),
-                            (14.52, "4"),
-                            (15.15, "1"),
-                            (15.76, "b"),
-                        ]:
-                            if i == round(sec * fps / norm):
-                                tab.keyboard.press(key)
-                        if i == round(17.21 * fps / norm):
-                            pt = tab.evaluate(
-                                """()=>{const b=replay.boxes().find(b=>b.key==='J1 delay');if(!b)return null;const [w,h]=replay.size();return [(b.x+b.w/2)/w*innerWidth,(b.y+b.h/2)/h*innerHeight]}"""
-                            )
-                            if pt:
-                                tab.mouse.click(*pt)
                     proc.stdin.write(frame(t, fmt))
                     if i % 120 == 0:
                         print(i, length * fps, round(time.time() - start, 2), flush=True)

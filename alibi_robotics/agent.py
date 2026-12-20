@@ -18,7 +18,7 @@ def server(root):
     root = Path(root).resolve(strict=True)
     if not root.is_dir():
         raise ValueError("Choose a workspace directory.")
-    app = FastMCP("phys-bisect")
+    app = FastMCP("alibi")
     read = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
     def run(source, topic=TOPIC, action="action", observed=None, episode=0, scale=None):

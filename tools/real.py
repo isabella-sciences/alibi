@@ -7,8 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from phys_bisect.engine import tracking
-from phys_bisect.io import load
+from alibi_robotics.engine import tracking
+from alibi_robotics.io import load
 
 REV = "f641879e22172be7e8161d5e6c1503c2d2feb657"
 REPO = "lerobot/svla_so101_pickplace"
@@ -55,7 +55,7 @@ def main():
                 tail=best.get("test"),
             )
         )
-    np.savez_compressed("phys_bisect/data/pickplace.npz", **bundle)
+    np.savez_compressed("alibi_robotics/data/pickplace.npz", **bundle)
     with open("docs/episodes.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=records[0].keys())
         w.writeheader()

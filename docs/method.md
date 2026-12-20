@@ -2,7 +2,7 @@
 
 ## Panda insertion
 
-The [Panda model](../phys_bisect/models/panda/model.xml) uses a seven-joint arm, two finger slides and a rigidly attached square tool. The 28 mm tool moves into a 42 mm slot with a rim at z = 198 mm. Nominal side clearance is 7 mm. The hand carries the tool directly. There is no modeled grip failure or force-limited insertion controller. Gravity compensation, contact parameters, friction and the actuator model all affect the result.
+The [Panda model](../alibi_robotics/models/panda/model.xml) uses a seven-joint arm, two finger slides and a rigidly attached square tool. The 28 mm tool moves into a 42 mm slot with a rim at z = 198 mm. Nominal side clearance is 7 mm. The hand carries the tool directly. There is no modeled grip failure or force-limited insertion controller. Gravity compensation, contact parameters, friction and the actuator model all affect the result.
 
 The reference motion turns joint 1 through 1.56 rad from 320 to 910 ms. Joints 4 and 6 drive descent and retraction. We simulate 1,001 samples from 0 through 2 s, including the initial state. At 300 ms, before excitation, each candidate restores the nominal full physics state. A crossing before the fork is unresolved. Joint commands have a common history up to the fork in this fixture.
 
@@ -19,7 +19,7 @@ The displayed normal load comes from a [MuJoCo touch site](https://mujoco.readth
 
 ## Numerical sensitivity
 
-The independent [intervention sweep](../phys_bisect/sweep.py) reuses the same open-loop command history. It changes the J1 delay every 2 ms from zero through 240 ms. Maximum tip depth is 198 mm minus minimum tip-center height. **Reach** requires at least 30 mm at any one instant. **Contact** requires peak reported normal load above 2 N. A trial can satisfy both. This criterion says nothing about dwell, alignment, subsequent extraction or damage.
+The independent [intervention sweep](../alibi_robotics/sweep.py) reuses the same open-loop command history. It changes the J1 delay every 2 ms from zero through 240 ms. Maximum tip depth is 198 mm minus minimum tip-center height. **Reach** requires at least 30 mm at any one instant. **Contact** requires peak reported normal load above 2 N. A trial can satisfy both. This criterion says nothing about dwell, alignment, subsequent extraction or damage.
 
 | Physics step | Last sampled delay with no contact | Largest sampled delay reaching the goal | Peak at 98 ms | Depth at 98 ms |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,15 +32,15 @@ Sweep JSON uses `sweep` and, for Panda, `fine_sweep`. Each row's `index` is expr
 
 ## Go2 stance
 
-The [Go2 model](../phys_bisect/models/go2/model.xml) has a free base and twelve actuated joints. Position servos hold a fixed stance on a 20° incline. After a common settling interval the ground coefficient changes from 0.86 to 0.14 at 300 ms. The ground has contact priority 2. We test 0.01 through 0.64 by 0.01. This experiment isolates one parameter. It cannot distinguish a change in ground material from a change in foot material under another contact model.
+The [Go2 model](../alibi_robotics/models/go2/model.xml) has a free base and twelve actuated joints. Position servos hold a fixed stance on a 20° incline. After a common settling interval the ground coefficient changes from 0.86 to 0.14 at 300 ms. The ground has contact priority 2. We test 0.01 through 0.64 by 0.01. This experiment isolates one parameter. It cannot distinguish a change in ground material from a change in foot material under another contact model.
 
 The observations are base position, quaternion, twelve joint angles and four normal foot loads. Independent scales are 0.25 mm, 0.0001 per quaternion component, 0.0003 rad and 0.25 N. The first mismatch is on the right front load at 300 ms. Downhill displacement relative to nominal is `Δx cos(20°) − Δz sin(20°)`. It exceeds 10 cm at 608 ms. The [sweep](go2-sweep.csv) uses the largest relative displacement after the fork. Coefficients 0.36 and 0.37 produce 18.65 and 8.50 cm respectively.
 
-Both robots use adapted [MuJoCo Menagerie models](https://github.com/google-deepmind/mujoco_menagerie/tree/c78175e250ba36b0c131b8886bdce64eb77bb22a). The renderer uses separate simplified surfaces. Collision geometry and sensor definitions come from the simulation XML. See the [model notice](../phys_bisect/models/NOTICE) and [build steps](development.md).
+Both robots use adapted [MuJoCo Menagerie models](https://github.com/google-deepmind/mujoco_menagerie/tree/c78175e250ba36b0c131b8886bdce64eb77bb22a). The renderer uses separate simplified surfaces. Collision geometry and sensor definitions come from the simulation XML. See the [model notice](../alibi_robotics/models/NOTICE) and [build steps](development.md).
 
 ## Cartesian comparison rig
 
-The [MJCF](../phys_bisect/pin.xml) describes a gravity-compensated Cartesian carriage with two slide joints, a rectangular 16 mm pin and a 20 mm slot. The model is deliberately small enough to audit. The housing, jaws, fasteners and table are visual geometry. They do not add collision pairs. The measured force channel is the Z actuator force. A wrist load cell would require its own model.
+The [MJCF](../alibi_robotics/pin.xml) describes a gravity-compensated Cartesian carriage with two slide joints, a rectangular 16 mm pin and a 20 mm slot. The model is deliberately small enough to audit. The housing, jaws, fasteners and table are visual geometry. They do not add collision pairs. The measured force channel is the Z actuator force. A wrist load cell would require its own model.
 
 The controller issues a smooth 44 mm traverse followed by a 77 mm descent and retraction. Samples are spaced 2 ms apart. We record the state before each integration step and the sensor output for that step. The reference dataset uses Gaussian measurement noise with scales of 45 μm on both slides and 0.12 N on the drive. The default seed is 17. No simulation uses the supplied observation array as its control input.
 

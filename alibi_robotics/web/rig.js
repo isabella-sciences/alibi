@@ -21,11 +21,11 @@ function tooling() {
     part = 0,
     seed = 513;
   const rand = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
-  const steel = 0x8894a2,
-    ink = 0x202733,
-    black = 0x0c1118,
-    alu = 0xc7cfd6,
-    gray = 0x465361,
+  const steel = 0x92918a,
+    ink = 0x242422,
+    black = 0x111110,
+    alu = 0xc9c9c2,
+    gray = 0x51514d,
     orange = 0xff5a14;
   function face(ps, color, ns = null, wire = true) {
     const norm = unit(cross(sub(ps[1], ps[0]), sub(ps[2], ps[0])));

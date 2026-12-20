@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from phys_bisect.io import load
+from alibi_robotics.io import load
 
 
 def main():

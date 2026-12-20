@@ -73,7 +73,7 @@ def marker(trace, report, path):
     msg = dict(
         timestamp=dict(sec=sec, nsec=nsec),
         level=3,
-        name="phys-bisect",
+        name="alibi",
         file="",
         line=0,
         message=message,
@@ -82,7 +82,7 @@ def marker(trace, report, path):
         w = Writer(f)
         w.start()
         sid = w.register_schema("foxglove.Log", "jsonschema", json.dumps(schema).encode())
-        ch = w.register_channel("/phys/bisect", "json", sid)
+        ch = w.register_channel("/alibi/event", "json", sid)
         w.add_message(ch, stamp, json.dumps(msg).encode(), stamp)
         w.finish()
     return True

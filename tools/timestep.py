@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from phys_bisect.articulated import DT, alter, controls, model, start_state
-from phys_bisect.physics import simulate
+from alibi_robotics.articulated import DT, alter, controls, model, start_state
+from alibi_robotics.physics import simulate
 
 
 def audit():

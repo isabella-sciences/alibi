@@ -14,9 +14,9 @@ from .physics import CASES, analyze, example
 
 def parser():
     p = argparse.ArgumentParser(
-        prog="phys-bisect",
+        prog="alibi",
         description="Find sustained mismatch. Test alternative trajectories.",
-        epilog="Examples: phys-bisect demo pin-insertion | phys-bisect trace.mcap --open | phys-bisect demo list",
+        epilog="Examples: alibi demo pin-insertion | alibi trace.mcap --open | alibi demo list",
     )
     p.add_argument("source", help="demo, video, foxglove, mcp, a recording, or hf://owner/dataset")
     p.add_argument("case", nargs="?", help="demo name or observed video")
@@ -47,7 +47,7 @@ def parser():
 
 
 def summary(r):
-    print(f"phys-bisect    {r['source']}    /    {r['samples']:,} samples    /    {r['rig']}")
+    print(f"alibi    {r['source']}    /    {r['samples']:,} samples    /    {r['rig']}")
     if r["rig"] in ("tracking", "video", "pickplace"):
         print("Paired signal screen only. Check channel alignment, scale and timing.")
     print(
@@ -167,5 +167,5 @@ def main(argv=None):
     ) as exc:
         p.error(str(exc))
     except Exception as exc:
-        print(f"phys-bisect: {type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"alibi: {type(exc).__name__}: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc

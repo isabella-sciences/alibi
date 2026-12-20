@@ -13,7 +13,7 @@ from scipy.spatial.transform import Rotation
 
 
 def pack(src, key):
-    path = Path("phys_bisect/models") / key
+    path = Path("alibi_robotics/models") / key
     dynamics = mj.MjModel.from_xml_path(str(path / "model.xml"))
     visual = mj.MjModel.from_xml_path(str(src / (key + ".xml")))
     items = []

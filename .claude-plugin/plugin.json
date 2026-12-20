@@ -1,6 +1,6 @@
 {
-  "name": "phys-bisect",
-  "description": "Trace disagreement and compare trajectory models using a local phys-bisect installation.",
-  "version": "0.2.0",
+  "name": "alibi",
+  "description": "Trace disagreement and compare trajectory models using a local Alibi installation.",
+  "version": "0.3.0",
   "skills": "./skills/"
 }

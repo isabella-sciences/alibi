@@ -95,8 +95,8 @@ async function robotPlayer(D, deck, query) {
     bones = new Float32Array(256 * 66);
   document.body.innerHTML = "";
   document.body.style.cssText =
-    "margin:0;padding:0;background:#0b1119;overflow:hidden;max-width:none;";
-  document.title = "phys-bisect · " + (go ? "Go2 slip" : "Panda insertion");
+    "margin:0;padding:0;background:#10100f;overflow:hidden;max-width:none;";
+  document.title = "Alibi · " + (go ? "Go2 slip" : "Panda insertion");
   for (const el of [canvas, hud]) {
     el.style.cssText =
       "position:fixed;inset:0;width:100%;height:100%;touch-action:none";
@@ -147,8 +147,9 @@ async function robotPlayer(D, deck, query) {
     el: go ? 0.345 : 0.53,
     distance: go ? 1.38 : 1.292,
     center: go ? [0, 0, 0] : [0.247, -0.141, 0.426],
-    swarm: rows.length,
-    channel: go ? 0 : 12,
+    swarm: 0,
+    channel: go ? 20 : 12,
+    detail: false,
     pick: -1,
     drawer: false,
     menu: false,
@@ -163,11 +164,11 @@ async function robotPlayer(D, deck, query) {
   const rates = [0.1, 0.25, 0.5, 1];
   const reset = { ...state };
   const white = "#f4f7fa",
-    dim = "#a6b5c4",
-    red = "#ff405c",
-    mint = "#38ffb5",
-    amber = "#ff853e",
-    cyan = "#71ccff";
+    dim = "#a8a8a1",
+    red = "#d56c5d",
+    mint = "#94c1a0",
+    amber = "#d49a73",
+    cyan = "#d4d2c7";
   const modes = ["RGB", "Wire", "Force", "Points", "Depth"];
   const alive = rows.filter((r) => r.passed).length;
   const best = rows.findIndex((r) => r.passed);
@@ -220,7 +221,10 @@ async function robotPlayer(D, deck, query) {
     const dist =
         state.distance *
         (mobile
-          ? Math.max(1.15, ((lab && !state.sweep && !go ? 1.04 : 1.28) * H) / W)
+          ? Math.max(
+              1.15,
+              ((lab && !state.sweep ? (go ? 1 : 0.82) : 1.28) * H) / W,
+            )
           : 1),
       f = 1.94;
     const center = go
@@ -294,12 +298,12 @@ async function robotPlayer(D, deck, query) {
   function fade(y, t, color) {
     const g = h.createLinearGradient(0, y, 0, t);
     g.addColorStop(0, color);
-    g.addColorStop(1, "#060b1100");
+    g.addColorStop(1, "#10100f00");
     rect(0, Math.min(t, y), W, Math.abs(t - y), g);
   }
   function button(s, x, y, w, action, on = false, col = white, height = 32) {
-    rect(x, y, w, height, on ? "#263b47f5" : "#0b121bdd");
-    h.strokeStyle = on ? "#72a4bb" : "#455362";
+    rect(x, y, w, height, on ? "#363634f5" : "#171716dd");
+    h.strokeStyle = on ? "#b0afa6" : "#50504b";
     h.lineWidth = 1;
     h.strokeRect(x + 0.5, y + 0.5, w - 1, height - 1);
     text(
@@ -317,7 +321,7 @@ async function robotPlayer(D, deck, query) {
     if (!n || state.quiz) return;
     h.save();
     h.lineJoin = "round";
-    h.globalCompositeOperation = "lighter";
+    h.globalCompositeOperation = "source-over";
     const k = go ? 0 : 9;
     for (let j = n - 1; j >= 0; j--) {
       const a = state.pick >= 0 ? state.pick : order[j];
@@ -332,10 +336,10 @@ async function robotPlayer(D, deck, query) {
       }
       const tip = project(branchAt(a, end).slice(k, k + 3));
       h.lineTo(tip[0], tip[1]);
-      h.strokeStyle = pass ? "#26ffb4db" : n > 16 ? "#e618341f" : "#fa163b6b";
+      h.strokeStyle = pass ? "#94c1a0cf" : n > 16 ? "#c85f4e1f" : "#c85f4e6b";
       h.lineWidth = pass ? 2.6 : 1.2;
       h.stroke();
-      h.fillStyle = pass ? mint : "#ff2a4d88";
+      h.fillStyle = pass ? mint : "#c85f4e88";
       h.beginPath();
       h.arc(tip[0], tip[1], pass ? 4 : 2.2, 0, 7);
       h.fill();
@@ -362,7 +366,7 @@ async function robotPlayer(D, deck, query) {
       const tint = force > 110 ? red : amber;
       h.save();
       h.shadowColor = tint;
-      h.shadowBlur = 13;
+      h.shadowBlur = 2;
       line(start[0], start[1], end[0], end[1], tint, 5);
       h.beginPath();
       h.arc(start[0], start[1], 8, 0, 7);
@@ -381,7 +385,7 @@ async function robotPlayer(D, deck, query) {
       if (!go || !mobile) {
         const dx = go ? end[0] - 36 : clamp(end[0] - 182, 12, W - 172),
           dy = end[1] - 42;
-        rect(dx, dy, go ? 89 : 167, 30, "#0b0f15ed");
+        rect(dx, dy, go ? 89 : 167, 30, "#181817ed");
         text(
           (go ? ["FL", "FR", "RL", "RR"][id] + " " : "NORMAL  ") +
             force.toFixed(go ? 0 : 1) +
@@ -396,6 +400,37 @@ async function robotPlayer(D, deck, query) {
     }
   }
   function graph(i) {
+    if (!state.detail) {
+      const x0 = 24,
+        w = W - 48,
+        y = H - 74,
+        x = (t) => x0 + (w * t) / 2;
+      line(x0, y, x0 + w, y, "#5a5a53", 1.4);
+      if (R.index !== null) {
+        const a = x(R.time_s);
+        line(a, y - 5, a, y + 5, amber, 2);
+      }
+      if (R.event_index !== null) {
+        const a = x(D.time[R.event_index]);
+        line(a, y - 5, a, y + 5, red, 2);
+      }
+      const at = x(D.time[i]);
+      h.beginPath();
+      h.arc(at, y, 4, 0, Math.PI * 2);
+      h.fillStyle = white;
+      h.fill();
+      text("0 s", x0, y - 11, 12, dim);
+      text("2 s", x0 + w, y - 11, 12, dim, 400, "right");
+      boxes.push({
+        x: 0,
+        y: y - 16,
+        w: W,
+        h: 32,
+        action: "seek",
+        key: "timeline",
+      });
+      return;
+    }
     const base = H - 65,
       x0 = 24,
       w = W - 48,
@@ -411,7 +446,7 @@ async function robotPlayer(D, deck, query) {
     const x = (t) => x0 + (w * t) / 2,
       y = (v) => base - 5 - ((v - lo) * (height - 8)) / span;
     for (let j = 0; j < 21; j++) {
-      line(x(j * 0.1), base, x(j * 0.1), base - height, "#28313b");
+      line(x(j * 0.1), base, x(j * 0.1), base - height, "#383833");
       if (j % 5 === 0)
         text(
           (j * 0.1).toFixed(1) + "s",
@@ -426,7 +461,7 @@ async function robotPlayer(D, deck, query) {
     const t = D.time[i],
       sx = x(t);
     if (R.index !== null) {
-      line(x(R.time_s), base - height - 4, x(R.time_s), base, "#ffa760", 1.3);
+      line(x(R.time_s), base - height - 4, x(R.time_s), base, "#d49a73", 1.3);
       text(
         (R.time_s * 1000).toFixed(0) + " ms",
         x(R.time_s) + 6,
@@ -444,7 +479,7 @@ async function robotPlayer(D, deck, query) {
         times = j === 2 ? D.branchTime : D.time;
       h.beginPath();
       for (let l = 0; l < c.length; l++) h.lineTo(x(times[l]), y(c[l][k]));
-      h.strokeStyle = [white, "#ff516d", mint][j];
+      h.strokeStyle = [white, "#ce786d", mint][j];
       h.lineWidth = [1.65, 1.4, 3.4][j];
       h.setLineDash(j === 1 ? [6, 4] : []);
       h.stroke();
@@ -496,8 +531,8 @@ async function robotPlayer(D, deck, query) {
     const w = mobile ? W - 32 : 368,
       x = W - w - 16,
       y = 78;
-    rect(x, y, w, 304, "#070c12f2");
-    line(x, y, x + w, y, "#72899b");
+    rect(x, y, w, 304, "#171716f2");
+    line(x, y, x + w, y, "#88887f");
     text("SCALED RMS    /    GATE " + R.gate, x + 16, y + 28, 14, dim);
     text("FIT    TAIL", x + w - 17, y + 28, 14, dim, 500, "right");
     const page = state.pick < 0 ? 0 : Math.floor(state.pick / 7);
@@ -506,7 +541,7 @@ async function robotPlayer(D, deck, query) {
         r = rows[a];
       if (!r) break;
       const cy = y + 53 + n * 30;
-      if (a === state.pick) rect(x, cy - 17, w, 26, "#203340");
+      if (a === state.pick) rect(x, cy - 17, w, 26, "#30302d");
       text(
         r.family
           .replace("Ground friction", "Friction")
@@ -561,7 +596,7 @@ async function robotPlayer(D, deck, query) {
     const x = mobile ? 15 : W - 351,
       w = mobile ? W - 30 : 329,
       y = mobile ? H - 405 : 97;
-    rect(x, y, w, 218, "#080e15f7");
+    rect(x, y, w, 218, "#191917f7");
     text(
       go ? "WHICH SURFACE?" : "WHICH J1 FAULT?",
       x + 17,
@@ -588,25 +623,28 @@ async function robotPlayer(D, deck, query) {
   function drawHUD(i, n) {
     const s = state,
       entered = rows.length;
-    fade(0, 177, "#060b12eb");
-    fade(H, H - 248, "#03080fff");
-    rect(0, H - 150, W, 150, "#080c12de");
-    rect(0, 0, W, 55, "#070c12da");
-    line(0, 54, W, 54, "#34414a");
-    for (let k = 0; k < 2; k++) {
-      rect(21, 20 + 9 * k, 9, 4, white);
-      rect(37, 20 + 9 * k, 9, 4, white);
-    }
-    rect(32, 14, 2, 25, amber);
-    text("phys-bisect", 57, 34, 20, white, 650, "left", false);
+    fade(0, 177, "#10100fea");
+    fade(H, H - (s.detail ? 248 : 120), "#10100fff");
+    rect(0, H - (s.detail ? 150 : 94), W, s.detail ? 150 : 94, "#171716de");
+    rect(0, 0, W, 55, "#171716da");
+    line(0, 54, W, 54, "#45453f");
+    text("Alibi", 24, 34, 20, white, 650, "left", false);
     if (!mobile)
       text(
         " /   " + (go ? "UNITREE GO2" : "FRANKA PANDA") + "     SIM  •  500 Hz",
-        201,
+        148,
         33,
         14,
         dim,
       );
+    button(
+      "Data",
+      W - (deck ? 405 : 285),
+      11,
+      72,
+      () => (s.detail = !s.detail),
+      s.detail,
+    );
     if (lab && !s.quiz)
       button("Sweep", W - (deck ? 323 : 203), 11, 75, toggleSweep, false, cyan);
     if (deck)
@@ -624,16 +662,6 @@ async function robotPlayer(D, deck, query) {
         },
         s.quiz,
       );
-    if (!mobile)
-      text(
-        engine,
-        W - (deck ? 265 : 145) - (lab ? 85 : 0),
-        33,
-        13,
-        dim,
-        400,
-        "right",
-      );
     text(
       go ? "GO2     /     20° RAMP" : "PANDA     /     RIM STRIKE",
       23,
@@ -642,19 +670,16 @@ async function robotPlayer(D, deck, query) {
       dim,
     );
     text((i * 2).toString().padStart(4, "0") + " ms", 20, 127, 39, white, 600);
-    text(
-      "SAMPLE  " + String(i).padStart(4, "0") + "  /  1001",
-      24,
-      151,
-      13,
-      dim,
-    );
-    if (!s.quiz && !s.drawer) {
+    if (
+      !s.quiz &&
+      !s.drawer &&
+      (n > 0 || s.answer || (entered && alive === 0))
+    ) {
       const y = mobile ? 194 : 89,
         x = mobile ? 23 : W - 24,
         align = mobile ? "left" : "right";
       if (mobile)
-        rect(17, y - 17, 285, n === 1 ? 101 : n > 0 ? 68 : 24, "#070c12bd");
+        rect(17, y - 17, 285, n === 1 ? 101 : n > 0 ? 68 : 24, "#171716bd");
       text(
         s.answer ||
           (s.pick >= 0
@@ -706,15 +731,6 @@ async function robotPlayer(D, deck, query) {
           700,
           align,
         );
-        if (!mobile)
-          for (let j = 0; j < entered; j++)
-            rect(
-              W - 22 - ((j % 16) + 1) * 11,
-              y + 53 + Math.floor(j / 16) * 8,
-              8,
-              5,
-              j < n ? (rows[j].passed ? mint : red) : "#34424e",
-            );
       }
     }
     graph(i);
@@ -724,23 +740,23 @@ async function robotPlayer(D, deck, query) {
       s.speed = rates[(rates.indexOf(s.speed) + 1) % 4];
       since = performance.now() - (s.index * 2) / s.speed;
     });
-    button("t*", 141, y, 44, () => {
+    button("Mismatch", 139, y, 76, () => {
       s.index = R.index || 0;
       s.channel = Math.max(0, R.channels.indexOf(R.channel));
       stop();
     });
-    button("Event", 191, y, 65, () => {
+    button(go ? "Slip" : "Contact", 221, y, 64, () => {
       s.index = R.event_index || 0;
-      s.channel = go ? 0 : 12;
+      s.channel = go ? 20 : 12;
       s.mode = 2;
       stop();
     });
     if (!s.quiz && rows.length) {
       button(
         "Swarm",
-        mobile ? 262 : 264,
+        292,
         y,
-        75,
+        72,
         () => {
           if (s.swarm === entered) {
             s.swarm = 0;
@@ -750,12 +766,12 @@ async function robotPlayer(D, deck, query) {
         s.swarm === entered,
       );
       if (mobile) {
-        button("Filter", 343, y, 74, filter, s.swarm === alive);
-        button("Scores", 424, y, 78, () => (s.drawer = !s.drawer), s.drawer);
+        button("Filter", 371, y, 70, filter, s.swarm === alive);
+        button("Scores", 448, y, 62, () => (s.drawer = !s.drawer), s.drawer);
       }
       if (!mobile) {
-        button("Filter", 346, y, 74, filter, s.swarm === alive);
-        button("Scores", 427, y, 81, () => (s.drawer = !s.drawer), s.drawer);
+        button("Filter", 371, y, 70, filter, s.swarm === alive);
+        button("Scores", 448, y, 62, () => (s.drawer = !s.drawer), s.drawer);
       }
     }
     const bw = mobile ? (W - 30) / 5 : 91;
@@ -906,11 +922,11 @@ async function robotPlayer(D, deck, query) {
       go ? "μ " + t.parameter.toFixed(2) : t.parameter + " ms";
     const metric = (t) => (go ? t.displacement_m : t.depth_mm);
     const y0 = H - (mobile ? 260 : 216);
-    fade(0, mobile ? 287 : 232, "#050b12f9");
-    fade(y0, y0 - 100, "#050a1099");
-    rect(0, 0, W, 56, "#070d14e8");
-    line(0, 55, W, 55, "#263748");
-    text("phys-bisect", 24, 35, 20, white, 700, "left", false);
+    fade(0, mobile ? 287 : 232, "#10100ff9");
+    fade(y0, y0 - 100, "#10100f99");
+    rect(0, 0, W, 56, "#171716e8");
+    line(0, 55, W, 55, "#41413d");
+    text("Alibi", 24, 35, 20, white, 700, "left", false);
     text((go ? "GO2" : "PANDA") + "  /  SWEEP", 164, 34, 15, dim, 600);
     if (!mobile)
       text(
@@ -926,7 +942,7 @@ async function robotPlayer(D, deck, query) {
     if (mobile) text(count + " RUNS    /    SIM", 24, 80, 14, dim, 600);
     const top = mobile ? 110 : 97;
     const margin = 26;
-    rect(margin - 8, top - 19, mobile ? 200 : 245, 108, "#060c13b2");
+    rect(margin - 8, top - 19, mobile ? 200 : 245, 108, "#191917b2");
     text(
       go ? "GROUND FRICTION" : "J1 COMMAND DELAY",
       margin,
@@ -946,7 +962,7 @@ async function robotPlayer(D, deck, query) {
       top - 19,
       mobile ? 228 : 266,
       108,
-      "#060c13b2",
+      "#191917b2",
     );
     text(
       go ? "MAX DOWNHILL Δ" : "MAX TIP DEPTH",
@@ -997,7 +1013,7 @@ async function robotPlayer(D, deck, query) {
     const leftNote = go
       ? "20° INCLINE"
       : "PEAK NORMAL   " + r.peak_n.toFixed(1) + " N";
-    rect(19, y0 - 45, go ? 132 : 248, 30, "#050c14d9");
+    rect(19, y0 - 45, go ? 132 : 248, 30, "#171716d9");
     text(leftNote, 30, y0 - 25, 15, white, 600);
     text(
       (sweepTime === null ? "AT MAX    " : "") + i * 2 + " ms",
@@ -1008,8 +1024,8 @@ async function robotPlayer(D, deck, query) {
       600,
       "right",
     );
-    rect(0, y0, W, H - y0, "#080f17f5");
-    line(0, y0, W, y0, "#384554");
+    rect(0, y0, W, H - y0, "#171716f5");
+    line(0, y0, W, y0, "#4a4a45");
     text(
       go ? "DOWNHILL Δ   /   m" : "MAX TIP DEPTH   /   mm",
       30,
@@ -1318,6 +1334,7 @@ async function robotPlayer(D, deck, query) {
       stop();
       Object.assign(state, reset);
     }
+    if (e.key.toLowerCase() === "g") state.detail = !state.detail;
     if (e.key === "s") showAll();
     if (e.key === "f") filter();
     if (e.key === "b" && canGuess) state.quiz = !state.quiz;

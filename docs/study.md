@@ -26,7 +26,7 @@ We repeated the direct calculation on episodes 0 through 4 of [mohsinarf/so101_p
 ```sh
 uv run --extra lerobot python tools/real.py
 uv run --extra lerobot python tools/crosscheck.py
-uv run phys-bisect demo pickplace-0 --open
+uv run alibi demo pickplace-0 --open
 ```
 
-The first command regenerates the [episode table](episodes.csv), chart and five compressed numerical excerpts. The first two commands fetch public Parquet data at pinned revisions. No video download is required. The offline demo uses the [attributed excerpts](../phys_bisect/data/NOTICE). The episode table reports zero-based axis numbers in the order pan, lift, elbow, wrist flex, wrist roll and gripper.
+The first command regenerates the [episode table](episodes.csv), chart and five compressed numerical excerpts. The first two commands fetch public Parquet data at pinned revisions. No video download is required. The offline demo uses the [attributed excerpts](../alibi_robotics/data/NOTICE). The episode table reports zero-based axis numbers in the order pan, lift, elbow, wrist flex, wrist roll and gripper.

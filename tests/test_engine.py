@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from phys_bisect.engine import Trace, locate, tracking
-from phys_bisect.physics import PIN, Change, analyze, example
+from alibi_robotics.engine import Trace, locate, tracking
+from alibi_robotics.physics import PIN, Change, analyze, example
 
 
 @pytest.mark.parametrize(
