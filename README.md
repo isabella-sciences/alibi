@@ -10,6 +10,8 @@ Alibi includes a Python CLI and library, an MCP server and coding-agent skill, p
 
 [Open the replay](https://isabella-sciences.github.io/alibi/) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Method](docs/method.md) · [Bring a recording](docs/inputs.md)
 
+[Foxglove](docs/agents.md#foxglove-desktop) · [Agent skill](docs/agents.md#skill)
+
 ![A simulated Panda arm rewinds from contact, then shows alternatives to the observed motion.](docs/media/replay.gif)
 
 ```sh
