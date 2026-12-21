@@ -1,0 +1,6 @@
+{
+  "name": "alibi",
+  "description": "Trace disagreement and compare trajectory models using a local Alibi installation.",
+  "version": "0.3.1",
+  "skills": "./skills/"
+}

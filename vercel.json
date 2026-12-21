@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python3 -m venv .site-venv && .site-venv/bin/python -m pip install --quiet zensical==0.1.7 && .site-venv/bin/python site-src/build.py",
+  "outputDirectory": "site-src/dist",
+  "trailingSlash": true,
+  "cleanUrls": false
+}

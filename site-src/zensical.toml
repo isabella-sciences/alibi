@@ -1,0 +1,48 @@
+[project]
+site_url = "https://isabella-sciences.github.io/alibi/docs/"
+site_name = "Alibi"
+site_description = "Trajectory diagnostics for robot recordings: find the first sustained disagreement, then test why."
+site_author = "Isabella Sciences"
+copyright = 'MIT licensed. Built by <a href="https://www.isabellasciences.com/">Isabella Sciences, Inc.</a>'
+repo_url = "https://github.com/isabella-sciences/alibi"
+repo_name = "isabella-sciences/alibi"
+edit_uri = "edit/main/site-src/docs/"
+
+extra_css = ["extra.css"]
+
+nav = [
+  { "Overview" = "index.md" },
+  { "Method" = "method.md" },
+  { "Validation" = "study.md" },
+  { "Results" = "results.md" },
+  { "Inputs" = "inputs.md" },
+  { "Agents" = "agents.md" },
+  { "Development" = "development.md" },
+  { "Credits" = "credits.md" },
+]
+
+[project.theme]
+language = "en"
+logo = "assets/alibi.svg"
+favicon = "assets/alibi.svg"
+font = false
+features = [
+  "content.code.copy",
+  "content.code.select",
+  "content.code.annotate",
+  "content.tooltips",
+  "content.footnote.tooltips",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.tracking",
+  "navigation.top",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.path",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "deep orange"

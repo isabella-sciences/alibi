@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Alibi, please cite the release and describe the model and data used."
+title: "Alibi: local robot trace diagnostics and intervention replay"
+type: software
+version: 0.3.1
+date-released: 2026-12-20
+authors:
+  - name: Isabella Sciences
+repository-code: "https://github.com/isabella-sciences/alibi"
+url: "https://isabella-sciences.github.io/alibi/"
+license: "MIT AND Apache-2.0 AND BSD-3-Clause"

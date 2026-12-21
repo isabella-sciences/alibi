@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151413">
+  <meta name="description" content="Alibi finds where a robot recording diverges from its reference and tests which interventions explain the motion.">
+  <link rel="canonical" href="https://isabella-sciences.github.io/alibi/">
+  <meta property="og:url" content="https://isabella-sciences.github.io/alibi/">
+  <meta property="og:image:alt" content="The Alibi replay of a simulated Panda arm missing a slot.">
+  <meta property="og:title" content="Alibi · Git bisect for robots">
+  <meta property="og:description" content="Find where your robot went wrong and test why. Open source from Isabella Sciences.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://isabella-sciences.github.io/alibi/assets/alibi-share.jpg?v=3">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Alibi · Git bisect for robots</title>
+  <link rel="icon" type="image/svg+xml" href="assets/alibi.svg?v=3">
+  <link rel="preload" href="assets/CourierPrime-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script src="assets/site.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./" aria-label="Alibi home">
+        <img src="assets/alibi.svg?v=3" width="31" height="28" alt="">
+        <span>Alibi</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a class="nav-method" href="#method">Method</a>
+        <a class="nav-examples" href="#examples">Examples</a>
+        <a class="nav-inputs" href="#inputs">Inputs</a>
+        <a href="docs/">Docs</a>
+        <a class="github" href="https://github.com/isabella-sciences/alibi" aria-label="GitHub"><img src="assets/github.svg" width="17" height="17" alt=""><span>GitHub</span></a>
+        <a class="button primary" href="replay/#case=1">Open replay <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy wrap">
+        <a class="byline" href="https://www.isabellasciences.com/"><img src="assets/isi.png" alt="" width="26" height="26"><span>Maintained by <strong>Isabella Sciences, Inc.</strong></span></a>
+        <h1 id="hero-title">Git bisect for robots<span>.</span></h1>
+        <p>Find where your robot went wrong and test why. Replay the same run with a different command delay, mass or friction.</p>
+
+        <fieldset class="install" id="install">
+          <legend class="visually-hidden">Choose an Alibi command</legend>
+          <input class="visually-hidden" type="radio" name="install" id="install-pip" checked>
+          <label for="install-pip">pip install</label>
+          <input class="visually-hidden" type="radio" name="install" id="install-uvx">
+          <label for="install-uvx"><span class="long-label">Run demo</span><span class="short-label">Demo</span></label>
+          <input class="visually-hidden" type="radio" name="install" id="install-agent">
+          <label for="install-agent"><span class="long-label">Agent skill</span><span class="short-label">Skill</span></label>
+          <div class="assistants">
+            <a href="https://claude.ai/new" aria-label="Ask Claude about Alibi" title="Ask Claude about Alibi" data-assistant="Claude">
+              <img src="assets/claude.svg" width="23" height="23" alt="">
+            </a>
+            <a href="https://chatgpt.com/" aria-label="Ask ChatGPT about Alibi" title="Ask ChatGPT about Alibi" data-assistant="ChatGPT">
+              <img src="assets/chatgpt.svg" width="26" height="26" alt="">
+            </a>
+          </div>
+          <div class="install-panels">
+            <div class="install-panel" id="panel-uvx">
+              <code id="demo-command">uvx --from alibi-robotics alibi demo pin-insertion --open</code>
+              <button type="button" data-copy="demo-command" aria-label="Copy Panda demo command" hidden>Copy</button>
+            </div>
+            <div class="install-panel" id="panel-pip">
+              <code id="pip-command">pip install alibi-robotics</code>
+              <button type="button" data-copy="pip-command" aria-label="Copy pip install command" hidden>Copy</button>
+            </div>
+            <div class="install-panel" id="panel-agent">
+              <code id="skill-command">npx skills add isabella-sciences/alibi</code>
+              <button type="button" data-copy="skill-command" aria-label="Copy coding-agent skill command" hidden>Copy</button>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <figure class="showcase">
+        <div class="preview-stage">
+          <a class="window" id="preview-open" href="replay/#case=1" aria-label="Open Panda replay">
+            <div class="window-bar">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="preview-file">jam.mcap</span>
+              <span id="preview-kind" class="window-kind">Alibi replay</span>
+            </div>
+            <img class="preview-image" id="preview-image" src="assets/panda-replay.webp" alt="Panda replay paused at rim contact, with alternative trajectories drawn around the robot arm." width="1680" height="946" fetchpriority="high">
+          </a>
+        </div>
+        <figcaption class="showcase-caption wrap">
+          <div class="preview-switch" role="group" aria-label="Screenshot to display" hidden>
+            <button type="button" aria-pressed="true" data-preview="assets/panda-replay.webp" data-file="jam.mcap" data-kind="Alibi replay" data-alt="Panda replay paused at rim contact, with alternative trajectories drawn around the robot arm." data-link="replay/#case=1" data-action="Open Panda replay">Panda</button>
+            <button type="button" aria-pressed="false" data-preview="assets/go2-replay.webp" data-file="slip.mcap" data-kind="Alibi replay" data-alt="Go2 replay on a 20 degree slope with simulated ground reaction forces at its feet." data-link="replay/#case=9" data-action="Open Go2 replay">Go2</button>
+            <button type="button" aria-pressed="false" data-preview="assets/foxglove-panda-onset.png" data-file="jam.mcap, marker.mcap" data-kind="Foxglove Desktop" data-alt="Foxglove shows commanded and measured Panda joint position with Alibi's onset marker at 348 milliseconds." data-link="#foxglove" data-action="See Foxglove setup">Foxglove</button>
+          </div>
+          <a class="text-link" id="preview-link" href="replay/#case=1"><span>Open Panda replay</span> <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="section-head">
+        <h2 id="method-title">How Alibi works</h2>
+        <a class="text-link" href="docs/method/">Read the method <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="intro">Alibi bisects the Panda recording to find the first sustained mismatch, <strong>872&nbsp;ms</strong> before the pin hits the rim. It tests 64 changes from the same saved state.<span id="hint" hidden> Drag the slider to compare the 16 command delays.</span></p>
+      <div class="bench" id="delay-bench" hidden>
+        <div class="bench-views">
+          <figure class="pose">
+            <div class="pose-frame" role="img" aria-label="Panda arm in the recording with the simulated arm overlaid in orange."></div>
+            <figcaption>Arm pose at 900 ms</figcaption>
+          </figure>
+          <div class="scope">
+            <div class="scope-key">
+              <span>J1 (rad)</span>
+              <span class="signal">Recorded</span>
+              <span class="signal trial">Simulated</span>
+            </div>
+            <div class="plot" role="img" aria-label="Recorded and simulated position of joint 1 over two seconds. The vertical marker shows the first mismatch with the reference at 348 milliseconds.">
+              <svg viewBox="0 0 500 178" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="grid" width="50" height="44.5" patternUnits="userSpaceOnUse">
+                    <path d="M0 44.5V0H50" fill="none" stroke="#3b3936" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="500" height="178" fill="url(#grid)"/>
+                <rect id="holdout" height="178" fill="#ffffff08"/>
+                <g id="alternatives"></g>
+                <path id="observed" class="trace"/>
+                <path id="predicted" class="trace"/>
+                <line id="onset" y1="26" y2="178" stroke="#ccb9a7" stroke-dasharray="3 4"/>
+                <circle id="start-dot" r="4" fill="#f6f2ec"/>
+              </svg>
+              <span id="onset-label">348 ms</span>
+              <span class="held-label">Held out</span>
+              <span class="axis-max">0</span><span class="axis-min">−1.6</span>
+            </div>
+            <div class="time"><span>0 s</span><span>1 s</span><span>2 s</span></div>
+            <div class="result" role="status" aria-atomic="true">
+              <span>Fit RMS <b id="fit"></b></span>
+              <span>Tail RMS <b id="tail"></b></span>
+              <strong id="verdict"></strong>
+            </div>
+          </div>
+        </div>
+        <div class="delay-controls">
+          <label for="delay">J1 delay <b id="delay-ms"></b></label>
+          <input id="delay" type="range" min="40" max="640" step="40" value="480" aria-describedby="delay-note">
+          <button type="button" id="best-delay" class="button">Show best fit</button>
+        </div>
+      </div>
+      <p class="note" id="delay-note">Only a <strong>240&nbsp;ms delay</strong> fits both the early motion and the held-out tail. The <a href="docs/method/#decision-rule">error scores</a> cover all 13 channels. The <a href="replay/#case=1">offline replay</a> includes every rejected trial.</p>
+    </section>
+
+    <section class="section examples" id="examples" aria-labelledby="examples-title">
+      <div class="section-head">
+        <h2 id="examples-title">Experiments</h2>
+        <a class="text-link" href="docs/results/">All results <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-grid">
+        <article class="case">
+          <a class="case-photo" href="assets/panda.mp4" data-film="Panda insertion" aria-label="Watch film · Panda insertion">
+            <img src="assets/panda-rim.webp" alt="" width="960" height="512" fetchpriority="low">
+            <span class="play" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 0 11 6 1 12Z" fill="currentColor"/></svg> 0:15</span>
+          </a>
+          <div class="case-body">
+            <h3>Panda insertion</h3>
+            <p>The pin catches the rim at 1,220&nbsp;ms. How much earlier would the command have to arrive for the pin to clear it?</p>
+            <div class="case-links">
+              <a class="text-link" href="replay/#case=1">Open replay <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="replay/#case=1&amp;sweep=98">Try the sweep <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="case">
+          <a class="case-photo" href="assets/go2-slip.mp4" data-film="Go2 on a slope" aria-label="Watch film · Go2 on a slope">
+            <img src="assets/go2-slide.webp" alt="" width="960" height="512" fetchpriority="low">
+            <span class="play" aria-hidden="true"><svg width="11" height="12" viewBox="0 0 11 12"><path d="M1 0 11 6 1 12Z" fill="currentColor"/></svg> 0:09</span>
+          </a>
+          <div class="case-body">
+            <h3>Go2 on a slope</h3>
+            <p>The load on the right front foot drops at 300&nbsp;ms. Change the ground friction and see how far Go2 slides down a 20° slope.</p>
+            <div class="case-links">
+              <a class="text-link" href="replay/#case=9">Open replay <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="replay/#case=9&amp;sweep=0.37">Try the sweep <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section integration" id="foxglove" aria-labelledby="foxglove-title">
+      <div class="integration-copy">
+        <h2 id="foxglove-title">See the onset in Foxglove</h2>
+        <p>Open <code>marker.mcap</code> alongside <code>jam.mcap</code>. Alibi marks the first mismatch at 348&nbsp;ms on <code>/alibi/event</code>. The original recording stays intact.</p>
+        <a class="text-link" href="docs/agents/#foxglove-desktop">Set up Local MCP <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="integration-photo" href="assets/foxglove-panda-onset.png" aria-label="View the full Foxglove screenshot">
+        <img src="assets/foxglove-panda-onset.png" width="1191" height="754" alt="Foxglove Desktop paused on Alibi’s 348 ms mismatch marker above the playback timeline." fetchpriority="low">
+      </a>
+    </section>
+
+    <section class="section input-section" id="inputs" aria-labelledby="input-title">
+      <div class="section-head">
+        <h2 id="input-title">Bring a recording</h2>
+        <a class="text-link" href="docs/inputs/">Input guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="intro">Run a command in the unzipped examples folder, or use your own file and field names. Alibi writes a JSON report and a standalone HTML replay locally.</p>
+      <fieldset class="install files">
+        <legend class="visually-hidden">Recording format</legend>
+        <input class="visually-hidden" type="radio" name="format" id="format-mcap" checked>
+        <label for="format-mcap">MCAP</label>
+        <input class="visually-hidden" type="radio" name="format" id="format-lerobot">
+        <label for="format-lerobot">LeRobot</label>
+        <input class="visually-hidden" type="radio" name="format" id="format-csv">
+        <label for="format-csv">CSV</label>
+        <input class="visually-hidden" type="radio" name="format" id="format-json">
+        <label for="format-json">JSON</label>
+        <div class="install-panels">
+          <div class="install-panel" id="panel-mcap">
+            <code id="cmd-mcap">uvx --from alibi-robotics alibi jam.mcap --open</code>
+            <button type="button" data-copy="cmd-mcap" aria-label="Copy MCAP command" hidden>Copy</button>
+            <p>The Panda simulation pairs commands and observations on <code>/phys/trace</code>. <a href="docs/inputs/#mcap-and-foxglove">Field mapping ↗</a></p>
+          </div>
+          <div class="install-panel" id="panel-lerobot">
+            <code id="cmd-lerobot">uvx --from "alibi-robotics[lerobot]" alibi pickplace.parquet --episode 0 --scale 2,2,2,2,2,2 --open</code>
+            <button type="button" data-copy="cmd-lerobot" aria-label="Copy LeRobot command" hidden>Copy</button>
+            <p>Compare six axes of <code>action</code> and <code>observation.state</code> in a recorded SO-101 episode. <a href="docs/inputs/#lerobot-v3">Field mapping ↗</a></p>
+          </div>
+          <div class="install-panel" id="panel-csv">
+            <code id="cmd-csv">uvx --from alibi-robotics alibi joint.csv --action target --observed position --open</code>
+            <button type="button" data-copy="cmd-csv" aria-label="Copy CSV command" hidden>Copy</button>
+            <p>Use <code>time_s</code> for timestamps. Both J1 columns in the example are in radians. <a href="docs/inputs/#csv-and-json">Field mapping ↗</a></p>
+          </div>
+          <div class="install-panel" id="panel-json">
+            <code id="cmd-json">uvx --from alibi-robotics alibi joint.json --action target --observed position --open</code>
+            <button type="button" data-copy="cmd-json" aria-label="Copy JSON command" hidden>Copy</button>
+            <p>Supply equal-length arrays for <code>time_s</code>, <code>target</code> and <code>position</code>. <a href="docs/inputs/#csv-and-json">Field mapping ↗</a></p>
+          </div>
+        </div>
+      </fieldset>
+      <div class="downloads">
+        <a class="button primary" download href="assets/alibi-examples.zip">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/>
+          </svg>
+          Download examples
+        </a>
+        <span>ZIP · 195 KB · Includes the Foxglove marker</span>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">FAQ</h2>
+      <details>
+        <summary>Can I try Alibi without a robot?</summary>
+        <p>Yes. Open the <a href="replay/#case=1">Panda replay</a> or the <a href="replay/#case=9">Go2 replay</a> in a browser. To run the analysis yourself, copy the <a href="#install" id="try-demo">demo command</a>. The examples include the model and recording.</p>
+      </details>
+      <details>
+        <summary>What do I need from my recording?</summary>
+        <p>For a direct comparison, use increasing timestamps and a target and measurement in the same units, such as two joint angles in radians. The <a href="docs/inputs/">input guide</a> covers MCAP, LeRobot, CSV, JSON, aligned video and custom MuJoCo models.</p>
+      </details>
+      <details>
+        <summary>Can Alibi tell me what caused a failure?</summary>
+        <p>Alibi tells you which changes fit the recorded motion under a particular model. Several can fit. In the <a href="replay/#case=2">blocked slot</a>, twelve socket offsets pass, including shifts in opposite directions. A separate measurement of the socket center could distinguish them.</p>
+      </details>
+      <details>
+        <summary>Where does the analysis run?</summary>
+        <p>The CLI runs on your CPU. A local recording stays on your machine. The exported HTML replay contains the trajectories and works offline. A browser with WebGPU or WebGL 2 can render the robot in 3D.</p>
+      </details>
+      <details>
+        <summary>How do I use Alibi with Foxglove or a coding agent?</summary>
+        <p>For an MCAP mismatch, open <code>marker.mcap</code> alongside the original file in Foxglove. For an agent, install the <a href="docs/agents/#skill">Alibi skill</a> or point the <a href="docs/agents/#stdio-server">MCP server</a> at a folder of recordings. Your agent may share results with its model provider.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="signature">
+          <a class="wordmark" href="./" aria-label="Alibi home">
+            <img src="assets/alibi.svg?v=3" width="31" height="28" alt="">
+            <span>Alibi</span>
+          </a>
+          <img class="wire" src="assets/go2-wire.webp" width="670" height="395" alt="" fetchpriority="low">
+        </div>
+        <nav aria-label="Learn">
+          <h3>Learn</h3>
+          <a href="docs/">Quickstart</a>
+          <a href="docs/method/">Method</a>
+          <a href="docs/study/">Validation</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav aria-label="Tools">
+          <h3>Tools</h3>
+          <a href="replay/#case=1">Replay</a>
+          <a href="docs/inputs/">File formats</a>
+          <a href="docs/agents/">MCP &amp; skill</a>
+          <a href="docs/agents/#foxglove-desktop">Foxglove</a>
+        </nav>
+        <nav aria-label="Project">
+          <h3>Project</h3>
+          <a href="https://github.com/isabella-sciences/alibi">GitHub</a>
+          <a href="https://pypi.org/project/alibi-robotics/">PyPI</a>
+          <a href="https://github.com/isabella-sciences/alibi/issues">Issues</a>
+          <a href="docs/development/">Contribute</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://www.isabellasciences.com/"><img src="assets/isi.png" alt="" width="23" height="23"> Isabella Sciences, Inc.</a>
+        <a href="https://github.com/isabella-sciences/alibi/blob/main/LICENSE">MIT license</a>
+        <a href="docs/credits/">Credits</a>
+      </div>
+    </div>
+  </footer>
+
+  <span class="visually-hidden" id="copy-status" role="status"></span>
+  <dialog class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="film-bar">
+      <h2 id="ask-title"></h2>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+    <div class="ask-body">
+      <p id="question">Help me get started with Alibi, the robotics tool from Isabella Sciences (https://github.com/isabella-sciences/alibi). Show me how to run the Panda example and explain why a mismatch at 348 ms can precede contact at 1,220 ms. What would I need to check before using my own recording?</p>
+      <div class="ask-actions">
+        <button type="button" class="button primary" data-copy="question" autofocus hidden>Copy prompt</button>
+        <a class="text-link" id="ask-link" target="_blank" rel="noopener noreferrer"><span></span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="ask-note" role="status">Paste the prompt in a new chat. No recording is shared.</p>
+    </div>
+  </dialog>
+
+  <dialog class="film" id="film" aria-labelledby="film-title">
+    <div class="film-bar">
+      <h2 id="film-title"></h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <video controls loop playsinline preload="none" aria-label="Silent simulation film"></video>
+  </dialog>
+</body>
+</html>

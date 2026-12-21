@@ -1,0 +1,7 @@
+Numerical telemetry from lerobot/svla_so101_pickplace
+https://huggingface.co/datasets/lerobot/svla_so101_pickplace/tree/f641879e22172be7e8161d5e6c1503c2d2feb657
+Dataset provided by LeRobot under Apache License 2.0. See LICENSE-2.0.txt.
+Changes by the alibi contributors: selected episodes 0–4, kept relative timestamps,
+action and observation.state, and converted the three columns to compressed float32 arrays.
+No video frames are included. The aggregate per-episode statistics in docs/episodes.csv
+are computed by tools/real.py. The upstream dataset provides no fault labels here.
