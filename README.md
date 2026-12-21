@@ -1,10 +1,11 @@
-<h1 align="center"><a href="https://isabella-sciences.github.io/alibi/"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/banner.png" width="100%" alt="Alibi"></a></h1>
+<h1 align="center"><a href="https://isabella-sciences.github.io/alibi/"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/banner.png?v=a3323f54" width="100%" alt="Alibi"></a></h1>
 
 <p align="center"><strong>Git bisect for robots.</strong> Find where your robot went wrong and test why.</p>
 
 <p align="center">
   <a href="https://isabella-sciences.github.io/alibi/replay/#case=1">Open replay</a> ·
   <a href="https://github.com/isabella-sciences/alibi#getting-started">Getting started</a> ·
+  <a href="https://github.com/isabella-sciences/alibi#how-it-works">Method</a> ·
   <a href="https://isabella-sciences.github.io/alibi/docs/">Docs</a> ·
   <a href="https://isabella-sciences.github.io/alibi/docs/results/">Results</a> ·
   <a href="https://pypi.org/project/alibi-robotics/">PyPI</a>
@@ -68,13 +69,68 @@ Alibi leaves the source file unchanged. Review the embedded telemetry before sha
 
 ## How it works
 
-1. **Locate the onset.** By default, at least one channel must exceed four error scales at each of three consecutive samples. Alibi indexes whether each prefix contains a complete run, then bisects that index. A later recovery cannot hide an earlier mismatch.
-2. **Replay the alternatives.** The robot examples restart from a common simulation state and change one setting per trial. With paired signals alone, Alibi tests time shifts and first-order responses.
-3. **Check the prediction.** Alibi ranks candidates on the first 60% of samples from onset and checks the remaining 40% separately. Both errors must pass the thresholds, and the fit must improve on the reference.
+### Find the first sustained mismatch
 
-A single passing candidate is **compatible**. Several make the result **ambiguous**. If none pass, the result is **unresolved**. The held-out samples come from the same run. Test a proposed physical cause on an independent recording.
+A joint can lag its command and catch up before the recording ends. Binary search can miss that excursion if it checks only the error at the midpoint. Alibi asks **whether a sustained mismatch has occurred anywhere up to that sample**. Once true, the answer stays true even if the joint recovers.
 
-Building the index takes O(NC) work for N samples and C channels. Bisection takes O(log N) probes. Reading the log and running the simulations are separate costs.
+At sample $t$ on channel $c$, Alibi subtracts the prediction $\hat{y}$ from the measurement $y$ and divides by a channel scale $s_c$ in the same units. The intervention is $h$, with $h=0$ for the reference trajectory.
+
+$$
+r_{t,c}(h) = \frac{y_{t,c} - \hat{y}_{t,c}(h)}{s_c}
+$$
+
+The Panda example uses scales of 0.00018 rad for each arm joint, 80 µm for each tip coordinate and 0.18 N for the contact load. This lets a single threshold apply across sensors.
+
+By default, the largest absolute reference residual must exceed 4 for three consecutive samples. The [search routine](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/engine.py) uses cumulative counts to find complete runs, then records whether each prefix contains one. Building this index from $N$ samples and $C$ channels takes $O(NC)$ work, including the residuals. Finding the first qualifying prefix takes $O(\log N)$ probes.
+
+In `jam.mcap`, the largest absolute residuals at 348, 350 and 352 ms are **5.74, 4.62 and 6.57**. The third sample confirms the run. Alibi marks its start at **348 ms**.
+
+### Score the alternatives
+
+The robot examples restore a common MuJoCo state and vary one setting per trial. For paired signals without a model, Alibi tests time shifts and first-order responses. It scores each candidate by the root mean square of the normalized residuals across all $C$ channels and samples in window $W$.
+
+$$
+E_W(h) = \sqrt{\frac{1}{|W|C}\sum_{t \in W}\sum_{c=1}^{C} r_{t,c}(h)^2}
+$$
+
+Alibi ranks candidates by error on the first 60% of samples from onset. It reserves the remaining 40% for a held-out check. By default, **both scores must be at most 2**, and the fit error must be **less than 80%** of the reference fit error.
+
+### Worked example · Panda insertion
+
+Each of the 64 trials starts from the state saved at 300 ms. The first 496 samples from onset form the fit window. The remaining 331 samples start at 1,340 ms. Three adjacent settings in the J1 delay grid show how sharply the error changes around 240 ms.
+
+| J1 command delay | Fit RMS | Held-out RMS | Result |
+| ---: | ---: | ---: | :--- |
+| 200 ms | 198.536 | 85.919 | Rejected |
+| **240 ms** | **0.991** | **1.010** | **Compatible** |
+| 280 ms | 199.955 | 138.491 | Rejected |
+
+<details>
+<summary><strong>Reproduce the table in Python</strong></summary>
+
+Run this from the unpacked [examples directory](https://isabella-sciences.github.io/alibi/assets/alibi-examples.zip) with `alibi-robotics` installed.
+
+```python
+from pathlib import Path
+
+from alibi_robotics.io import load
+from alibi_robotics.physics import analyze
+
+report, _ = analyze(load(Path("jam.mcap")))
+delays = {b["label"]: b for b in report["branches"] if b["family"] == "J1 delay"}
+
+for label in ("200 ms", "240 ms", "280 ms"):
+    row = delays[label]
+    print(f"{label}  {row['fit']:8.3f}  {row['test']:8.3f}  {row['passed']}")
+```
+
+The two scores are dimensionless. Each branch also stores `rmse`, the held-out error per channel in the original sensor units.
+
+</details>
+
+Alibi reports **compatible** for one passing candidate, **ambiguous** for several and **unresolved** for none. The held-out samples still come from the same run. Check a proposed physical cause against an independent recording.
+
+In the [blocked-slot experiment](https://isabella-sciences.github.io/alibi/replay/#case=2), twelve socket offsets pass, including shifts in opposite directions. The recorded motion alone cannot tell you which way to move the socket.
 
 [Decision rule](https://isabella-sciences.github.io/alibi/docs/method/#decision-rule) · [Regression cases](https://isabella-sciences.github.io/alibi/docs/results/#regression-cases) · [LeRobot alignment study](https://isabella-sciences.github.io/alibi/docs/study/)
 
@@ -126,7 +182,7 @@ uvx --from "alibi-robotics[agent]" alibi mcp --root ./recordings
 - [Foxglove](https://docs.foxglove.dev/docs/visualization) puts logs and plots on a shared timeline. Alibi adds a timestamped marker.
 - [Rerun](https://rerun.com/docs/getting-started/how-does-rerun-work) records and visualizes multimodal data across time.
 - [MuJoCo system identification](https://github.com/google-deepmind/mujoco/blob/main/python/mujoco/sysid/README.md) optimizes continuous parameters against sensor measurements.
-- Alibi bisects the mismatch onset, tests a finite grid on two windows and preserves the rejected trajectories. In the [blocked-slot example](https://isabella-sciences.github.io/alibi/replay/#case=2), twelve offsets pass, including shifts to opposite sides of the slot.
+- Alibi bisects the mismatch onset, tests a finite grid on two windows and preserves the rejected trajectories. When several settings fit, the replay keeps them all for inspection.
 
 </details>
 
