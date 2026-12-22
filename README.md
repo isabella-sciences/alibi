@@ -1,23 +1,23 @@
-<h1 align="center"><a href="https://isabella-sciences.github.io/alibi/"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/banner.png?v=a3323f54" width="100%" alt="Alibi"></a></h1>
+<h1 align="center"><a href="https://alibi.run/"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/banner.png?v=a3323f54" width="100%" alt="Alibi"></a></h1>
 
 <p align="center"><strong>Git bisect for robots.</strong> Find where your robot went wrong and test why.</p>
 
 <p align="center">
-  <a href="https://isabella-sciences.github.io/alibi/replay/#case=1">Open replay</a> ·
+  <a href="https://alibi.run/replay/#case=1">Open replay</a> ·
   <a href="https://github.com/isabella-sciences/alibi#getting-started">Getting started</a> ·
   <a href="https://github.com/isabella-sciences/alibi#how-it-works">Method</a> ·
-  <a href="https://isabella-sciences.github.io/alibi/docs/">Docs</a> ·
-  <a href="https://isabella-sciences.github.io/alibi/docs/results/">Results</a> ·
+  <a href="https://alibi.run/docs/">Docs</a> ·
+  <a href="https://alibi.run/docs/results/">Results</a> ·
   <a href="https://pypi.org/project/alibi-robotics/">PyPI</a>
 </p>
 
 Alibi (**Al**ternative **I**nterventions by **Bi**section) finds the first sustained mismatch between a robot recording and a reference trajectory. It tests which changes reproduce the motion and saves every candidate in an interactive, offline replay. [Isabella Sciences, Inc.](https://www.isabellasciences.com/) maintains Alibi.
 
-<a href="https://isabella-sciences.github.io/alibi/replay/#case=1"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/replay.gif" width="100%" alt="The simulated Panda arm hits the rim. The replay rewinds to the first mismatch and overlays 64 alternative trajectories."></a>
+<a href="https://alibi.run/replay/#case=1"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/replay.gif" width="100%" alt="The simulated Panda arm hits the rim. The replay rewinds to the first mismatch and overlays 64 alternative trajectories."></a>
 
 **Panda insertion.** The pin hits the rim at 1,220 ms. Joint 1 first deviates from its reference at 348 ms, **872 ms before contact**. Of 64 changes tested from the same saved state, only a 240 ms command delay fits both parts of this simulated run.
 
-[Compare the delays](https://isabella-sciences.github.io/alibi/#method) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Inspect the model](https://isabella-sciences.github.io/alibi/docs/method/#panda-insertion)
+[Compare the delays](https://alibi.run/#method) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/panda.mp4) · [Inspect the model](https://alibi.run/docs/method/#panda-insertion)
 
 ## Getting started
 
@@ -27,7 +27,7 @@ Run the Panda example with [uv](https://docs.astral.sh/uv/getting-started/instal
 uvx --from alibi-robotics alibi demo pin-insertion --open
 ```
 
-To install the [coding-agent skill](https://isabella-sciences.github.io/alibi/docs/agents/#skill), run
+To install the [coding-agent skill](https://alibi.run/docs/agents/#skill), run
 
 ```sh
 npx skills add isabella-sciences/alibi
@@ -43,7 +43,7 @@ Install the CLI in a Python environment.
 pip install alibi-robotics
 ```
 
-[Download the examples](https://isabella-sciences.github.io/alibi/assets/alibi-examples.zip) and unzip them. From that directory, run
+[Download the examples](https://alibi.run/assets/alibi-examples.zip) and unzip them. From that directory, run
 
 ```sh
 alibi jam.mcap --open
@@ -65,7 +65,7 @@ Use the same coordinates and units for both channels. Set `--scale` to a meaning
 
 Alibi leaves the source file unchanged. Review the embedded telemetry before sharing a replay.
 
-[Input guide](https://isabella-sciences.github.io/alibi/docs/inputs/) · [LeRobot Parquet](https://isabella-sciences.github.io/alibi/docs/inputs/#lerobot-v3) · [CSV and JSON](https://isabella-sciences.github.io/alibi/docs/inputs/#csv-and-json) · [Paired video](https://isabella-sciences.github.io/alibi/docs/inputs/#paired-video) · [Custom MuJoCo models](https://isabella-sciences.github.io/alibi/docs/inputs/#a-calibrated-mujoco-model)
+[Input guide](https://alibi.run/docs/inputs/) · [LeRobot Parquet](https://alibi.run/docs/inputs/#lerobot-v3) · [CSV and JSON](https://alibi.run/docs/inputs/#csv-and-json) · [Paired video](https://alibi.run/docs/inputs/#paired-video) · [Custom MuJoCo models](https://alibi.run/docs/inputs/#a-calibrated-mujoco-model)
 
 ## How it works
 
@@ -108,7 +108,7 @@ Each of the 64 trials starts from the state saved at 300 ms. The first 496 sampl
 <details>
 <summary><strong>Reproduce the table in Python</strong></summary>
 
-Run this from the unpacked [examples directory](https://isabella-sciences.github.io/alibi/assets/alibi-examples.zip) with `alibi-robotics` installed.
+Run this from the unpacked [examples directory](https://alibi.run/assets/alibi-examples.zip) with `alibi-robotics` installed.
 
 ```python
 from pathlib import Path
@@ -130,13 +130,13 @@ The two scores are dimensionless. Each branch also stores `rmse`, the held-out e
 
 Alibi reports **compatible** for one passing candidate, **ambiguous** for several and **unresolved** for none. The held-out samples still come from the same run. Check a proposed physical cause against an independent recording.
 
-In the [blocked-slot experiment](https://isabella-sciences.github.io/alibi/replay/#case=2), twelve socket offsets pass, including shifts in opposite directions. The recorded motion alone cannot tell you which way to move the socket.
+In the [blocked-slot experiment](https://alibi.run/replay/#case=2), twelve socket offsets pass, including shifts in opposite directions. The recorded motion alone cannot tell you which way to move the socket.
 
-[Decision rule](https://isabella-sciences.github.io/alibi/docs/method/#decision-rule) · [Regression cases](https://isabella-sciences.github.io/alibi/docs/results/#regression-cases) · [LeRobot alignment study](https://isabella-sciences.github.io/alibi/docs/study/)
+[Decision rule](https://alibi.run/docs/method/#decision-rule) · [Regression cases](https://alibi.run/docs/results/#regression-cases) · [LeRobot alignment study](https://alibi.run/docs/study/)
 
 ## Go2 on a slope
 
-<a href="https://isabella-sciences.github.io/alibi/replay/#case=9"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/go2-loop.gif" width="100%" alt="A simulated Unitree Go2 slips on a 20-degree slope as the replay compares 64 ground friction settings."></a>
+<a href="https://alibi.run/replay/#case=9"><img src="https://raw.githubusercontent.com/isabella-sciences/alibi/main/docs/media/go2-loop.gif" width="100%" alt="A simulated Unitree Go2 slips on a 20-degree slope as the replay compares 64 ground friction settings."></a>
 
 The front-right foot load diverges at **300 ms**. By **608 ms**, Go2 has moved more than 10 cm farther downhill than the reference. The experiment varies ground friction across 64 values while holding the stance commands fixed.
 
@@ -144,7 +144,7 @@ The front-right foot load diverges at **300 ms**. By **608 ms**, Go2 has moved m
 alibi demo go2-slip --sweep --open
 ```
 
-[Open the friction sweep](https://isabella-sciences.github.io/alibi/replay/#case=9&sweep=0.37) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4) · [Read the experiment](https://isabella-sciences.github.io/alibi/docs/method/#go2-stance)
+[Open the friction sweep](https://alibi.run/replay/#case=9&sweep=0.37) · [Watch the film](https://github.com/isabella-sciences/alibi/releases/download/v0.3.0/go2-slip.mp4) · [Read the experiment](https://alibi.run/docs/method/#go2-stance)
 
 ## Foxglove and agents
 
@@ -168,7 +168,7 @@ bearer_token_env_var = "FOXGLOVE_MCP_TOKEN"
 
 </details>
 
-For trajectory analysis and replay export, run the [Alibi MCP server](https://isabella-sciences.github.io/alibi/docs/agents/#stdio-server) with an existing directory of recordings.
+For trajectory analysis and replay export, run the [Alibi MCP server](https://alibi.run/docs/agents/#stdio-server) with an existing directory of recordings.
 
 ```sh
 uvx --from "alibi-robotics[agent]" alibi mcp --root ./recordings
@@ -189,7 +189,7 @@ uvx --from "alibi-robotics[agent]" alibi mcp --root ./recordings
 <details>
 <summary><strong>How sensitive are the results to the physics timestep?</strong></summary>
 
-With a 98 ms command delay, the simulated Panda reaches 31.99 mm depth at a 2 ms physics step and 28.57 mm at a 1 ms step. That changes whether it reaches the 30 mm target. Treat this threshold as specific to the model and solver settings. [Numerical sensitivity](https://isabella-sciences.github.io/alibi/docs/method/#numerical-sensitivity) · [24-run audit](https://github.com/isabella-sciences/alibi/blob/main/docs/timestep.csv)
+With a 98 ms command delay, the simulated Panda reaches 31.99 mm depth at a 2 ms physics step and 28.57 mm at a 1 ms step. That changes whether it reaches the 30 mm target. Treat this threshold as specific to the model and solver settings. [Numerical sensitivity](https://alibi.run/docs/method/#numerical-sensitivity) · [24-run audit](https://github.com/isabella-sciences/alibi/blob/main/docs/timestep.csv)
 
 </details>
 
@@ -207,6 +207,6 @@ uv sync --locked --all-extras
 uv run --locked --all-extras pytest -q
 ```
 
-[Contributing](https://github.com/isabella-sciences/alibi/blob/main/CONTRIBUTING.md) · [Reproduce the experiments](https://isabella-sciences.github.io/alibi/docs/development/) · [Issues](https://github.com/isabella-sciences/alibi/issues) · [Citation](https://github.com/isabella-sciences/alibi/blob/main/CITATION.cff) · [Credits](https://isabella-sciences.github.io/alibi/docs/credits/) · [Contributors](https://github.com/isabella-sciences/alibi/blob/main/CONTRIBUTORS.md)
+[Contributing](https://github.com/isabella-sciences/alibi/blob/main/CONTRIBUTING.md) · [Reproduce the experiments](https://alibi.run/docs/development/) · [Issues](https://github.com/isabella-sciences/alibi/issues) · [Citation](https://github.com/isabella-sciences/alibi/blob/main/CITATION.cff) · [Credits](https://alibi.run/docs/credits/) · [Contributors](https://github.com/isabella-sciences/alibi/blob/main/CONTRIBUTORS.md)
 
 Original code is [MIT licensed](https://github.com/isabella-sciences/alibi/blob/main/LICENSE). The [MuJoCo Menagerie models](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/NOTICE) retain their [Apache 2.0](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/panda/LICENSE) and [BSD 3-Clause](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/models/go2/LICENSE) licenses. The [LeRobot excerpts](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/data/NOTICE) retain [Apache 2.0](https://github.com/isabella-sciences/alibi/blob/main/alibi_robotics/data/LICENSE-2.0.txt).
