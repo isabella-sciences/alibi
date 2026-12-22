@@ -1,5 +1,5 @@
 [project]
-site_url = "https://isabella-sciences.github.io/alibi/docs/"
+site_url = "https://alibi.run/docs/"
 site_name = "Alibi"
 site_description = "Trajectory diagnostics for robot recordings: find the first sustained disagreement, then test why."
 site_author = "Isabella Sciences"
