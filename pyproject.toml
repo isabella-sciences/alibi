@@ -15,7 +15,7 @@ dependencies = ["mujoco==4.2.0", "numpy>=1.26", "mcap>=1.2,<2"]
 [project.urls]
 Repository = "https://github.com/isabella-sciences/alibi"
 Documentation = "https://github.com/isabella-sciences/alibi/blob/main/docs/method.md"
-Replay = "https://isabella-sciences.github.io/alibi/"
+Replay = "https://alibi.run/"
 Issues = "https://github.com/isabella-sciences/alibi/issues"
 
 [project.optional-dependencies]
